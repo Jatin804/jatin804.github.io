@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jatin Reddy - DevOps Engineer</title>
+
+    <!-- Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+      :root {
+        --cursor-default: 12px;
+        --cursor-hover: 60px;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+        background-color: #fafaf9; /* Stone-50 */
+      }
+
+      /* Only hide cursor on non-touch devices */
+      @media (hover: hover) and (pointer: fine) {
+        body {
+          cursor: none;
+        }
+      }
+
+      h1, h2, h3, h4, .font-heading {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .font-mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* --- CUSTOM CURSOR --- */
+      #cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--cursor-default);
+        height: var(--cursor-default);
+        background-color: #ffffff;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: width 0.3s cubic-bezier(0.19, 1, 0.22, 1),
+          height 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+        mix-blend-mode: difference;
+      }
+
+      #cursor.hovered {
+        width: var(--cursor-hover);
+        height: var(--cursor-hover);
+      }
+
+      /* Animated Background Gradient Blob */
+      .bg-blob {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(
+          circle at center,
+          rgba(255, 228, 230, 0.4) 0%,
+          rgba(250, 250, 249, 0) 60%
+        );
+        transform: translate(-50%, -50%) scale(1.5);
+        z-index: -1;
+        animation: breathe 10s infinite ease-in-out alternate;
+        pointer-events: none;
+      }
+
+      @keyframes breathe {
+        0% {
+          transform: translate(-50%, -50%) scale(1.2) rotate(0deg);
+          opacity: 0.5;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1.6) rotate(10deg);
+          opacity: 0.8;
+        }
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d6d3d1;
+        border-radius: 3px;
+      }
+
+      .link-underline::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 1px;
+        bottom: 0;
+        left: 0;
+        background-color: currentColor;
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.3s ease-out;
+      }
+      .link-underline:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+
+      .no-scroll {
+        overflow: hidden;
+      }
+
+      /* Terminal Styles */
+      .terminal-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+      .blink {
+        animation: blinker 1s linear infinite;
+      }
+      @keyframes blinker {
+        50% { opacity: 0; }
+      }
+    </style>
+  </head>
+  <body class="text-stone-900 antialiased selection:bg-orange-200 selection:text-black">
+    
+    <!-- CUSTOM CURSOR (Hidden on touch devices via Tailwind) -->
+    <div id="cursor" class="hidden md:block"></div>
+
+    <!-- BACKGROUND BLOB -->
+    <div class="bg-blob"></div>
+
+    <!-- PRELOADER -->
+    <div
+      id="preloader"
+      class="fixed inset-0 z-[100] bg-stone-950 flex items-center justify-center text-white"
+    >
+      <div class="font-mono text-lg md:text-2xl opacity-0 px-4 text-center" id="loader-text">
+        <span class="text-orange-400">root@jatin:~$</span> ./init_portfolio.sh
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav
+      class="fixed top-0 left-0 w-full z-40 px-6 py-4 md:px-12 md:py-6 flex justify-between items-center backdrop-blur-md bg-white/30 border-b border-white/20 transition-all duration-300"
+    >
+      <a
+        href="#"
+        class="text-lg md:text-xl font-bold tracking-tight logo-reveal opacity-0 text-stone-900 font-heading hover-trigger whitespace-nowrap z-50"
+      >
+        jatin_reddy<span class="text-orange-500">.</span>
+      </a>
+
+      <!-- DESKTOP MENU (Hidden on mobile) -->
+      <div
+        class="hidden md:flex gap-8 text-base font-medium logo-reveal opacity-0 text-stone-900 font-mono items-center z-50"
+      >
+        <button id="about-btn" class="link-underline hover-trigger p-1">
+          About
+        </button>
+        <a href="#experience" class="link-underline hover-trigger p-1">Exp.</a>
+        <a href="#works" class="link-underline hover-trigger p-1">Works</a>
+        <button id="contact-btn" class="link-underline hover-trigger p-1">
+          Contact
+        </button>
+      </div>
+
+      <!-- MOBILE HAMBURGER BUTTON -->
+      <button 
+        id="mobile-menu-toggle" 
+        class="md:hidden text-2xl text-stone-900 hover:text-orange-600 transition-colors z-50 p-2 logo-reveal opacity-0"
+        aria-label="Toggle Menu"
+      >
+        <i class="ph ph-list"></i>
+      </button>
+    </nav>
+
+    <!-- MOBILE OFF-CANVAS MENU -->
+    <div 
+        id="mobile-nav-overlay" 
+        class="fixed inset-0 bg-[#fafaf9] z-[80] transform translate-x-full flex flex-col justify-center items-center pointer-events-none md:hidden"
+    >
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-3xl p-4 text-stone-400 hover:text-stone-900 transition-colors">
+            <i class="ph ph-x"></i>
+        </button>
+
+        <nav class="flex flex-col gap-8 text-center font-heading">
+            <button class="mobile-nav-link text-4xl font-bold text-stone-800 hover:text-orange-600 transition-colors" onclick="handleMobileLink('about')">
+                About
+            </button>
+            <a href="#experience" class="mobile-nav-link text-4xl font-bold text-stone-800 hover:text-orange-600 transition-colors" onclick="closeMobileMenu()">
+                Experience
+            </a>
+            <a href="#works" class="mobile-nav-link text-4xl font-bold text-stone-800 hover:text-orange-600 transition-colors" onclick="closeMobileMenu()">
+                Works
+            </a>
+            <button class="mobile-nav-link text-4xl font-bold text-stone-800 hover:text-orange-600 transition-colors" onclick="handleMobileLink('contact')">
+                Contact
+            </button>
+        </nav>
+
+        <div class="mt-16 flex gap-8 text-2xl text-stone-400">
+             <a href="#" class="hover:text-stone-900"><i class="ph ph-github-logo"></i></a>
+             <a href="#" class="hover:text-blue-700"><i class="ph ph-linkedin-logo"></i></a>
+             <a href="#" class="hover:text-black"><i class="ph ph-x-logo"></i></a>
+        </div>
+    </div>
+
+    <!-- ABOUT OVERLAY -->
+    <div
+      id="about-overlay"
+      class="fixed inset-0 z-[60] pointer-events-none opacity-0"
+    >
+      <div
+        class="absolute inset-0 bg-stone-900/30 backdrop-blur-sm overlay-backdrop"
+        data-target="about"
+      ></div>
+      <div
+        id="about-card"
+        class="absolute top-0 right-0 h-full w-full md:w-[600px] bg-[#fafaf9] shadow-2xl transform translate-x-full overflow-y-auto p-6 md:p-12 flex flex-col justify-between border-l border-stone-200"
+      >
+        <button
+          class="close-overlay absolute top-6 right-6 md:top-8 md:right-8 flex items-center gap-2 px-4 py-2 border border-stone-300 rounded-full hover:bg-stone-200 transition-colors group hover-trigger"
+          data-target="about"
+        >
+          <span class="text-sm font-medium font-mono">ESC</span>
+          <i class="ph ph-x text-lg"></i>
+        </button>
+        
+        <div class="mt-20 space-y-12">
+          <div class="flex flex-col sm:flex-row items-start gap-6">
+            <div
+              class="w-20 h-20 rounded-full bg-stone-200 overflow-hidden flex-shrink-0"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=200&auto=format&fit=crop"
+                class="w-full h-full object-cover grayscale opacity-80"
+                alt="Profile"
+              />
+            </div>
+            <div>
+              <p
+                class="text-xl md:text-2xl leading-relaxed font-light text-stone-800 font-heading"
+              >
+                DevOps Engineer orchestrating reliability in
+                <span
+                  class="font-normal text-black border-b-2 border-orange-300"
+                  >Bhopal</span
+                >.
+              </p>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold font-heading">
+              Philosophy: Automate Everything
+            </h3>
+            <p class="text-stone-600 leading-relaxed font-light">
+              If I have to do it twice, I script it. I specialize in building
+              resilient CI/CD pipelines, managing Kubernetes clusters at scale.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold font-heading">Tech Stack</h3>
+            <div class="flex flex-wrap gap-2 font-mono text-xs text-stone-600">
+              <span class="px-3 py-1 bg-stone-200 rounded">AWS/GCP</span>
+              <span class="px-3 py-1 bg-stone-200 rounded">Kubernetes</span>
+              <span class="px-3 py-1 bg-stone-200 rounded">Terraform</span>
+              <span class="px-3 py-1 bg-stone-200 rounded">Docker</span>
+              <span class="px-3 py-1 bg-stone-200 rounded">Python</span>
+              <span class="px-3 py-1 bg-stone-200 rounded">Go</span>
+              <span class="px-3 py-1 bg-stone-200 rounded">Prometheus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT OVERLAY -->
+    <div
+      id="contact-overlay"
+      class="fixed inset-0 z-[60] pointer-events-none opacity-0"
+    >
+      <div
+        class="absolute inset-0 bg-stone-900/30 backdrop-blur-sm overlay-backdrop"
+        data-target="contact"
+      ></div>
+      <div
+        id="contact-card"
+        class="absolute top-0 right-0 h-full w-full md:w-[600px] bg-[#fafaf9] shadow-2xl transform translate-x-full overflow-y-auto p-6 md:p-12 flex flex-col border-l border-stone-200"
+      >
+        <button
+          class="close-overlay absolute top-6 right-6 md:top-8 md:right-8 flex items-center gap-2 px-4 py-2 border border-stone-300 rounded-full hover:bg-stone-200 transition-colors group hover-trigger"
+          data-target="contact"
+        >
+          <span class="text-sm font-medium font-mono">ESC</span>
+          <i class="ph ph-x text-lg"></i>
+        </button>
+        
+        <div class="mt-20">
+          <h2 class="text-3xl md:text-5xl font-bold font-heading mb-6 md:mb-8">
+            Let's build something scalable.
+          </h2>
+          <p class="text-stone-600 mb-8 md:mb-12 text-base md:text-lg">
+            Interested in optimizing your infrastructure or migrating to the
+            cloud? Drop me a line.
+          </p>
+
+          <form class="space-y-6" onsubmit="event.preventDefault();">
+            <div class="space-y-2">
+              <label
+                class="text-xs font-bold uppercase tracking-wider text-stone-500 font-mono"
+                >Name</label
+              >
+              <input
+                type="text"
+                class="w-full bg-transparent border-b border-stone-300 py-3 focus:border-black focus:outline-none transition-colors font-heading text-lg hover-trigger"
+                placeholder="Your Name"
+              />
+            </div>
+            <div class="space-y-2">
+              <label
+                class="text-xs font-bold uppercase tracking-wider text-stone-500 font-mono"
+                >Email</label
+              >
+              <input
+                type="email"
+                class="w-full bg-transparent border-b border-stone-300 py-3 focus:border-black focus:outline-none transition-colors font-heading text-lg hover-trigger"
+                placeholder="your_company@mail.com"
+              />
+            </div>
+            <div class="space-y-2">
+              <label
+                class="text-xs font-bold uppercase tracking-wider text-stone-500 font-mono"
+                >Message</label
+              >
+              <textarea
+                rows="4"
+                class="w-full bg-transparent border-b border-stone-300 py-3 focus:border-black focus:outline-none transition-colors font-heading text-lg hover-trigger"
+                placeholder="Tell me about your message..."
+              ></textarea>
+            </div>
+
+            <button
+              class="w-full py-4 bg-stone-900 text-white font-mono rounded mt-8 hover:bg-orange-600 transition-colors hover-trigger"
+            >
+              Send Message ->
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN WRAPPER -->
+    <main
+      class="pt-28 md:pt-48 pb-20 px-6 md:px-12 max-w-[1600px] mx-auto min-h-screen flex flex-col justify-between"
+    >
+      <!-- HERO SECTION -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-4 relative">
+        <!-- Left: Headline & Bio -->
+        <div class="md:col-span-7 flex flex-col justify-center">
+          <div
+            class="font-mono text-orange-600 mb-4 text-xs md:text-sm opacity-0 hero-sub"
+          >
+            <span class="inline-block animate-pulse">●</span> Available for
+            contract work
+          </div>
+          
+          <!-- Adjusted Font size for Mobile -->
+          <h1
+            class="text-[3.5rem] sm:text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-[0.95] md:leading-[0.9] mb-8 hero-text overflow-hidden text-stone-900"
+          >
+            <div class="hero-line">Architecting</div>
+            <div class="hero-line">Reliability.</div>
+          </h1>
+
+          <p
+            class="text-lg md:text-2xl lg:text-3xl text-stone-500 font-light max-w-2xl leading-relaxed hero-sub opacity-0"
+          >
+            I build invisible bridges between code and cloud. DevOps Engineer
+            specializing in
+            <span class="text-stone-900 font-normal">Kubernetes</span> &
+            <span class="text-stone-900 font-normal">Automation</span>.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-6 md:gap-8 opacity-0 hero-sub">
+            <div class="flex flex-wrap gap-4">
+              <button
+                onclick="document.getElementById('works').scrollIntoView({behavior: 'smooth'})"
+                class="px-5 py-3 border border-stone-300 rounded-full font-mono text-xs md:text-sm hover:bg-stone-900 hover:text-white transition-all hover-trigger"
+              >
+                View Projects
+              </button>
+              <button
+                onclick="openOverlay('contact')"
+                class="px-5 py-3 bg-stone-900 text-white rounded-full font-mono text-xs md:text-sm hover:bg-orange-600 transition-all hover-trigger"
+              >
+                Get in Touch
+              </button>
+            </div>
+            
+             <button
+                href="#"
+                class="px-5 py-3 border-4 border-stone-300 rounded-full font-mono font-bold text-xs md:text-sm hover:bg-stone-900 hover:text-white transition-all hover-trigger"
+              >
+                <i class="ph ph-download-simple"></i> Resume
+              </button>
+
+            <!-- Social Icons -->
+            <div class="flex gap-4 text-2xl text-stone-400">
+              <a
+                href="#"
+                class="hover:text-stone-900 transition-colors hover-trigger"
+                aria-label="GitHub"
+                ><i class="ph ph-github-logo"></i
+              ></a>
+              <a
+                href="#"
+                class="hover:text-blue-700 transition-colors hover-trigger"
+                aria-label="LinkedIn"
+                ><i class="ph ph-linkedin-logo"></i
+              ></a>
+              <a
+                href="#"
+                class="hover:text-black transition-colors hover-trigger"
+                aria-label="Twitter"
+                ><i class="ph ph-x-logo"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Project List (Works Preview) -->
+        <div class="md:col-span-5 md:pl-12 pt-8 md:pt-4">
+          <p
+            class="text-xs font-bold tracking-widest text-stone-400 mb-4 md:mb-6 uppercase project-list-header opacity-0 font-mono"
+          >
+            Featured Deployments
+          </p>
+          <div class="space-y-0 font-heading">
+            <div
+              onclick="scrollToProject('project-1')"
+              class="group flex justify-between items-center py-4 md:py-5 border-b border-stone-200 project-item opacity-0 cursor-pointer md:cursor-none hover-trigger relative"
+            >
+              <span
+                class="text-lg md:text-xl font-medium group-hover:pl-4 transition-all duration-300"
+                >Cloud Migration</span
+              >
+              <span
+                class="font-mono text-xs text-stone-400 group-hover:text-orange-600"
+                >AWS</span
+              >
+            </div>
+            <div
+              class="group flex justify-between items-center py-4 md:py-5 border-b border-stone-200 project-item opacity-0 cursor-pointer md:cursor-none hover-trigger"
+            >
+              <span
+                class="text-lg md:text-xl font-medium text-stone-500 group-hover:text-stone-900 group-hover:pl-4 transition-all duration-300"
+                >K8s Autoscaling</span
+              >
+              <span
+                class="font-mono text-xs text-stone-400 group-hover:text-orange-600"
+                >GCP</span
+              >
+            </div>
+            <div
+              class="group flex justify-between items-center py-4 md:py-5 border-b border-stone-200 project-item opacity-0 cursor-pointer md:cursor-none hover-trigger"
+            >
+              <span
+                class="text-lg md:text-xl font-medium text-stone-500 group-hover:text-stone-900 group-hover:pl-4 transition-all duration-300"
+                >Zero-Trust Mesh</span
+              >
+              <span
+                class="font-mono text-xs text-stone-400 group-hover:text-orange-600"
+                >Istio</span
+              >
+            </div>
+            <div
+              class="group flex justify-between items-center py-4 md:py-5 border-b border-stone-200 project-item opacity-0 cursor-pointer md:cursor-none hover-trigger"
+            >
+              <span
+                class="text-lg md:text-xl font-medium text-stone-500 group-hover:text-stone-900 group-hover:pl-4 transition-all duration-300"
+                >GitOps Pipeline</span
+              >
+              <span
+                class="font-mono text-xs text-stone-400 group-hover:text-orange-600"
+                >ArgoCD</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- MARQUEE DIVIDER -->
+    <div
+      class="w-full bg-stone-900 py-4 overflow-hidden border-y border-stone-800"
+    >
+      <div
+        class="marquee-container flex gap-8 md:gap-12 font-mono text-xs md:text-sm tracking-wide text-stone-400"
+      >
+        <div class="marquee-content flex gap-8 md:gap-12 items-center whitespace-nowrap">
+          <span
+            ><i class="ph ph-terminal text-orange-500"></i> CI/CD
+            PIPELINES</span
+          >
+          <span
+            ><i class="ph ph-cloud text-orange-500"></i> INFRASTRUCTURE AS
+            CODE</span
+          >
+          <span
+            ><i class="ph ph-shield-check text-orange-500"></i> SECURITY
+            AUTOMATION</span
+          >
+          <span
+            ><i class="ph ph-infinity text-orange-500"></i> SITE
+            RELIABILITY</span
+          >
+           <span
+            ><i class="ph ph-terminal text-orange-500"></i> CI/CD
+            PIPELINES</span
+          >
+          <span
+            ><i class="ph ph-cloud text-orange-500"></i> INFRASTRUCTURE AS
+            CODE</span
+          >
+        </div>
+        <div
+          class="marquee-content flex gap-8 md:gap-12 items-center whitespace-nowrap"
+          aria-hidden="true"
+        >
+          <span
+            ><i class="ph ph-terminal text-orange-500"></i> CI/CD
+            PIPELINES</span
+          >
+          <span
+            ><i class="ph ph-cloud text-orange-500"></i> INFRASTRUCTURE AS
+            CODE</span
+          >
+          <span
+            ><i class="ph ph-shield-check text-orange-500"></i> SECURITY
+            AUTOMATION</span
+          >
+          <span
+            ><i class="ph ph-infinity text-orange-500"></i> SITE
+            RELIABILITY</span
+          >
+           <span
+            ><i class="ph ph-terminal text-orange-500"></i> CI/CD
+            PIPELINES</span
+          >
+          <span
+            ><i class="ph ph-cloud text-orange-500"></i> INFRASTRUCTURE AS
+            CODE</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="bg-[#fafaf9] py-16 md:py-24 px-6 md:px-12 relative">
+      <div class="max-w-[1600px] mx-auto">
+        <div class="mb-12 md:mb-16">
+          <span
+            class="font-mono text-xs text-orange-600 tracking-widest uppercase mb-2 block"
+            >Career Timeline</span
+          >
+          <h2
+            class="text-3xl md:text-5xl font-bold font-heading text-stone-900"
+          >
+            Professional History
+          </h2>
+        </div>
+
+        <div class="space-y-0 border-t border-stone-200">
+          <!-- Exp Item 1 -->
+          <div
+            class="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 py-8 md:py-12 border-b border-stone-200 hover:bg-stone-100/50 transition-colors px-4 -mx-4 hover-trigger cursor-pointer md:cursor-none relative"
+          >
+            <div class="md:col-span-3">
+              <span class="font-mono text-sm text-stone-500"
+                >2021 — PRESENT</span
+              >
+            </div>
+            <div class="md:col-span-4">
+              <h3
+                class="text-xl md:text-2xl font-bold font-heading mb-1 group-hover:text-orange-600 transition-colors"
+              >
+                Senior DevOps Engineer
+              </h3>
+              <p class="text-stone-500">CloudCorp Inc.</p>
+            </div>
+            <div class="md:col-span-5 mt-2 md:mt-0">
+              <p class="text-stone-600 mb-4 font-light leading-relaxed text-sm md:text-base">
+                Spearheaded the migration of legacy monoliths to microservices
+                on EKS. Reduced deployment time by 60% using ArgoCD and Helm
+                charts.
+              </p>
+              <div class="flex gap-2 flex-wrap">
+                <span
+                  class="text-xs font-mono border border-stone-300 px-2 py-1 rounded text-stone-500"
+                  >AWS</span
+                >
+                <span
+                  class="text-xs font-mono border border-stone-300 px-2 py-1 rounded text-stone-500"
+                  >Kubernetes</span
+                >
+                <span
+                  class="text-xs font-mono border border-stone-300 px-2 py-1 rounded text-stone-500"
+                  >Go</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Exp Item 2 -->
+          <div
+            class="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 py-8 md:py-12 border-b border-stone-200 hover:bg-stone-100/50 transition-colors px-4 -mx-4 hover-trigger cursor-pointer md:cursor-none relative"
+          >
+            <div class="md:col-span-3">
+              <span class="font-mono text-sm text-stone-500">2019 — 2021</span>
+            </div>
+            <div class="md:col-span-4">
+              <h3
+                class="text-xl md:text-2xl font-bold font-heading mb-1 group-hover:text-orange-600 transition-colors"
+              >
+                Site Reliability Engineer
+              </h3>
+              <p class="text-stone-500">FinTech Solutions</p>
+            </div>
+            <div class="md:col-span-5 mt-2 md:mt-0">
+              <p class="text-stone-600 mb-4 font-light leading-relaxed text-sm md:text-base">
+                Maintained 99.99% uptime for high-frequency trading platforms.
+                Implemented Prometheus/Grafana monitoring stack and incident
+                response automation.
+              </p>
+              <div class="flex gap-2 flex-wrap">
+                <span
+                  class="text-xs font-mono border border-stone-300 px-2 py-1 rounded text-stone-500"
+                  >GCP</span
+                >
+                <span
+                  class="text-xs font-mono border border-stone-300 px-2 py-1 rounded text-stone-500"
+                  >Terraform</span
+                >
+                <span
+                  class="text-xs font-mono border border-stone-300 px-2 py-1 rounded text-stone-500"
+                  >Python</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Exp Item 3 -->
+          <div
+            class="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 py-8 md:py-12 border-b border-stone-200 hover:bg-stone-100/50 transition-colors px-4 -mx-4 hover-trigger cursor-pointer md:cursor-none relative"
+          >
+            <div class="md:col-span-3">
+              <span class="font-mono text-sm text-stone-500">2017 — 2019</span>
+            </div>
+            <div class="md:col-span-4">
+              <h3
+                class="text-xl md:text-2xl font-bold font-heading mb-1 group-hover:text-orange-600 transition-colors"
+              >
+                Infrastructure Engineer
+              </h3>
+              <p class="text-stone-500">StartupX</p>
+            </div>
+            <div class="md:col-span-5 mt-2 md:mt-0">
+              <p class="text-stone-600 mb-4 font-light leading-relaxed text-sm md:text-base">
+                Built the initial infrastructure from scratch using Ansible and
+                Jenkins. Managed database replication and backups for PostgreSQL
+                clusters.
+              </p>
+              <div class="flex gap-2 flex-wrap">
+                <span
+                  class="text-xs font-mono border border-stone-300 px-2 py-1 rounded text-stone-500"
+                  >Linux</span
+                >
+                <span
+                  class="text-xs font-mono border border-stone-300 px-2 py-1 rounded text-stone-500"
+                  >Ansible</span
+                >
+                <span
+                  class="text-xs font-mono border border-stone-300 px-2 py-1 rounded text-stone-500"
+                  >Jenkins</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKS SECTION (Dark Terminal Theme) -->
+    <section
+      id="works"
+      class="bg-[#0c0c0c] text-stone-100 py-20 md:py-24 px-6 md:px-12 relative min-h-screen"
+    >
+      <div class="max-w-[1600px] mx-auto" id="project-1">
+        <!-- Project Header -->
+        <div
+          class="flex flex-col md:flex-row justify-between items-start mb-12 md:mb-16 gap-8"
+        >
+          <div class="max-w-2xl">
+            <span
+              class="inline-block px-2 py-1 bg-orange-900/30 text-orange-500 text-xs font-mono mb-6 rounded border border-orange-900/50"
+              >CASE STUDY: 01</span
+            >
+            <h2
+              class="text-3xl md:text-6xl font-bold leading-tight mb-8 font-heading"
+            >
+              Enterprise Cloud Migration & Modernization
+            </h2>
+
+            <div
+              class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-sm text-stone-400 mt-8 font-mono"
+            >
+              <div>
+                <span class="block text-stone-600 text-xs mb-2">CLIENT</span>
+                FinTech Corp
+              </div>
+              <div>
+                <span class="block text-stone-600 text-xs mb-2">ROLE</span>
+                Lead DevOps
+              </div>
+              <div>
+                <span class="block text-stone-600 text-xs mb-2">STACK</span>
+                AWS, K8s, Terraform
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Tags -->
+          <div class="flex flex-wrap gap-2 justify-start md:justify-end max-w-xs md:max-w-none">
+            <span
+              class="px-4 py-2 rounded border border-stone-800 text-xs font-mono text-stone-400 hover:border-orange-500 hover:text-orange-500 transition-colors hover-trigger cursor-pointer md:cursor-none"
+              >Microservices</span
+            >
+            <span
+              class="px-4 py-2 rounded border border-stone-800 text-xs font-mono text-stone-400 hover:border-orange-500 hover:text-orange-500 transition-colors hover-trigger cursor-pointer md:cursor-none"
+              >Disaster Recovery</span
+            >
+            <span
+              class="px-4 py-2 rounded border border-stone-800 text-xs font-mono text-stone-400 hover:border-orange-500 hover:text-orange-500 transition-colors hover-trigger cursor-pointer md:cursor-none"
+              >Cost Opt.</span
+            >
+          </div>
+        </div>
+
+        <!-- Project Visual: Terminal Window -->
+        <div
+          class="w-full bg-[#1a1b26] rounded-xl overflow-hidden shadow-2xl border border-stone-800 project-image-container relative group hover-trigger"
+        >
+          <!-- Mac Window Controls -->
+          <div
+            class="bg-[#15161e] px-4 py-3 flex items-center gap-2 border-b border-stone-800"
+          >
+            <div class="terminal-dot bg-red-500"></div>
+            <div class="terminal-dot bg-yellow-500"></div>
+            <div class="terminal-dot bg-green-500"></div>
+            <div
+              class="ml-4 text-[10px] md:text-xs font-mono text-stone-500 flex-1 text-center pr-12 truncate"
+            >
+              alex@macbook: ~/projects/cloud-migration
+            </div>
+          </div>
+
+          <!-- Terminal Content -->
+          <div
+            class="p-6 md:p-10 font-mono text-xs md:text-sm lg:text-base text-gray-300 leading-relaxed overflow-x-auto"
+          >
+            <div
+              class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent via-transparent to-[#1a1b26]/90 z-10 pointer-events-none"
+            ></div>
+            
+            <div class="min-w-[500px]"> <!-- Ensure content doesn't crunch on mobile -->
+              <p>
+                <span class="text-green-400">➜</span>
+                <span class="text-blue-400">~</span> terraform plan
+              </p>
+              <p class="mt-2 text-stone-400">
+                Refreshing Terraform state in-memory prior to plan...
+              </p>
+              <br />
+              <p class="text-green-400">+ resource "aws_eks_cluster" "main" {</p>
+              <p class="pl-4 text-stone-300">+ arn = (known after apply)</p>
+              <p class="pl-4 text-stone-300">+ name = "production-cluster-v1"</p>
+              <p class="pl-4 text-stone-300">
+                + role_arn = "arn:aws:iam::123456789:role/eks-cluster"
+              </p>
+              <p class="pl-4 text-stone-300">+ version = "1.27"</p>
+              <p class="pl-4 text-stone-300">+ vpc_config {</p>
+              <p class="pl-8 text-stone-300">+ subnet_ids = [</p>
+              <p class="pl-12 text-stone-300">"subnet-abc12345",</p>
+              <p class="pl-12 text-stone-300">"subnet-def67890",</p>
+              <p class="pl-8 text-stone-300">]</p>
+              <p class="pl-4 text-stone-300">}</p>
+              <p class="text-green-400">}</p>
+              <br />
+              <p>
+                <span class="text-green-400">➜</span>
+                <span class="text-blue-400">~</span> kubectl get pods -n
+                production
+              </p>
+              <div
+                class="mt-2 grid grid-cols-4 gap-4 text-xs border-b border-stone-700 pb-2 mb-2 text-stone-500"
+              >
+                <span>NAME</span><span>READY</span><span>STATUS</span
+                ><span>AGE</span>
+              </div>
+              <div
+                class="grid grid-cols-4 gap-4 text-xs text-stone-300"
+              >
+                <span>api-gateway-xz9</span><span>1/1</span
+                ><span class="text-green-400">Running</span><span>4d2h</span>
+              </div>
+              <div
+                class="grid grid-cols-4 gap-4 text-xs text-stone-300"
+              >
+                <span>auth-service-b21</span><span>1/1</span
+                ><span class="text-green-400">Running</span><span>4d2h</span>
+              </div>
+              <p class="mt-4">
+                <span class="text-green-400">➜</span>
+                <span class="text-blue-400">~</span> <span class="blink">_</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-12">
+          <button
+            class="px-8 py-4 border border-stone-800 hover:border-orange-500 hover:text-orange-500 rounded text-stone-400 font-mono transition-colors hover-trigger cursor-pointer md:cursor-none"
+          >
+            View All Case Studies ->
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-[#050505] text-stone-600 py-12 px-6 md:px-12 border-t border-stone-900 text-xs flex flex-col md:flex-row justify-center md:justify-between items-center font-mono"
+    >
+      <div class="flex gap-6 mb-4 md:mb-0">
+         <a href="#" class="hover:text-stone-300 transition-colors">Github</a>
+         <a href="#" class="hover:text-stone-300 transition-colors">LinkedIn</a>
+      </div>
+      <span>© 2024 Alex Chen. Systems Operational.</span>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+      // --- 1. PRELOADER ---
+      window.addEventListener("load", () => {
+        const tl = gsap.timeline();
+        tl.to("#loader-text", { opacity: 1, duration: 0.5, ease: "power2.out" })
+          .to("#loader-text", { opacity: 0, duration: 0.3, delay: 1 })
+          .to("#preloader", {
+            height: 0,
+            duration: 0.8,
+            ease: "expo.inOut",
+            onComplete: () => {
+              document.getElementById("preloader").style.display = "none";
+              initHeroAnimations();
+            },
+          });
+      });
+
+      // --- 2. CUSTOM CURSOR ---
+      const cursor = document.getElementById("cursor");
+      const hoverTriggers = document.querySelectorAll(".hover-trigger");
+      
+      // Only enable custom cursor logic on devices that support hover
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          document.addEventListener("mousemove", (e) => {
+            gsap.to(cursor, {
+              x: e.clientX,
+              y: e.clientY,
+              duration: 0.1,
+              ease: "power2.out",
+            });
+          });
+          
+          hoverTriggers.forEach((trigger) => {
+            trigger.addEventListener("mouseenter", () =>
+              cursor.classList.add("hovered")
+            );
+            trigger.addEventListener("mouseleave", () =>
+              cursor.classList.remove("hovered")
+            );
+          });
+      }
+
+      // --- 3. HERO & SCROLL ANIMATIONS ---
+      function initHeroAnimations() {
+        const tl = gsap.timeline();
+        tl.to(".logo-reveal", { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 })
+          .from(
+            ".hero-line",
+            {
+              y: 120,
+              opacity: 0,
+              duration: 1,
+              stagger: 0.15,
+              ease: "power4.out",
+            },
+            "-=0.3"
+          )
+          .to(
+            ".hero-sub",
+            { opacity: 1, duration: 1, ease: "power2.out" },
+            "-=0.5"
+          )
+          .to(".project-list-header", { opacity: 1, duration: 0.5 }, "-=0.8")
+          .to(
+            ".project-item",
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.6,
+              stagger: 0.1,
+              ease: "power2.out",
+            },
+            "-=0.5"
+          );
+      }
+
+      gsap.to(".marquee-content", {
+        xPercent: -100,
+        repeat: -1,
+        duration: 25,
+        ease: "linear",
+      });
+
+      // Mobile Menu Logic
+      const mobileNav = document.getElementById('mobile-nav-overlay');
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileClose = document.getElementById('mobile-menu-close');
+
+      mobileToggle.addEventListener('click', () => {
+          mobileNav.style.pointerEvents = "auto";
+          document.body.classList.add('no-scroll');
+          
+          const tl = gsap.timeline();
+          tl.to(mobileNav, { x: "0%", duration: 0.5, ease: "expo.out" })
+            .from(".mobile-nav-link", { 
+                y: 50, 
+                opacity: 0, 
+                duration: 0.5, 
+                stagger: 0.1, 
+                ease: "power2.out" 
+            }, "-=0.2");
+      });
+
+      function closeMobileMenu() {
+          mobileNav.style.pointerEvents = "none";
+          document.body.classList.remove('no-scroll');
+          gsap.to(mobileNav, { x: "100%", duration: 0.5, ease: "expo.in" });
+      }
+
+      mobileClose.addEventListener('click', closeMobileMenu);
+
+      function handleMobileLink(type) {
+          closeMobileMenu();
+          setTimeout(() => {
+              openOverlay(type);
+          }, 500); // Wait for menu close animation
+      }
+
+
+      // Overlay Logic
+      function openOverlay(type) {
+        const overlay = document.getElementById(`${type}-overlay`);
+        const card = document.getElementById(`${type}-card`);
+        overlay.style.pointerEvents = "auto";
+        document.body.classList.add("no-scroll");
+        gsap.to(overlay, { opacity: 1, duration: 0.3 });
+        gsap.to(card, { x: "0%", duration: 0.6, ease: "expo.out" });
+      }
+      function closeOverlay(type) {
+        const overlay = document.getElementById(`${type}-overlay`);
+        const card = document.getElementById(`${type}-card`);
+        overlay.style.pointerEvents = "none";
+        document.body.classList.remove("no-scroll");
+        gsap.to(overlay, { opacity: 0, duration: 0.3, delay: 0.2 });
+        gsap.to(card, { x: "100%", duration: 0.5, ease: "expo.in" });
+      }
+      document
+        .getElementById("about-btn")
+        .addEventListener("click", () => openOverlay("about"));
+      document
+        .getElementById("contact-btn")
+        .addEventListener("click", () => openOverlay("contact"));
+      document
+        .querySelectorAll(".close-overlay")
+        .forEach((btn) =>
+          btn.addEventListener("click", () => closeOverlay(btn.dataset.target))
+        );
+      document
+        .querySelectorAll(".overlay-backdrop")
+        .forEach((bg) =>
+          bg.addEventListener("click", () => closeOverlay(bg.dataset.target))
+        );
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeOverlay("about");
+          closeOverlay("contact");
+          closeMobileMenu();
+        }
+      });
+
+      // ScrollTriggers
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from("#project-1 h2", {
+        scrollTrigger: { trigger: "#project-1", start: "top 75%" },
+        y: 50,
+        opacity: 0,
+        duration: 1,
+      });
+      gsap.from(".project-image-container", {
+        scrollTrigger: { trigger: "#project-1", start: "top 65%" },
+        y: 100,
+        opacity: 0,
+        scale: 0.95,
+        duration: 1.2,
+      });
+
+      // Experience Animation
+      gsap.from("#experience .grid", {
+        scrollTrigger: { trigger: "#experience", start: "top 70%" },
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: "power2.out",
+      });
+
+      function scrollToProject(id) {
+        document.getElementById("works").scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
