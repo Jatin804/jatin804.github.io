@@ -17,8 +17,8 @@
   --fd:'Syne',sans-serif;--fm:'DM Mono',monospace;
   --expo:cubic-bezier(.19,1,.22,1);
 }
-html{font-size:16px;scroll-behavior:auto;overflow:hidden}
-body{background:var(--black);color:var(--white);font-family:var(--fd);overflow-x:hidden;overflow-y:auto}
+html{font-size:16px;scroll-behavior:auto}
+body{background:var(--black);color:var(--white);font-family:var(--fd);overflow-x:hidden}
 ::selection{background:var(--accent);color:var(--black)}
 
 /* grain */
@@ -35,10 +35,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;
 
 /* ─── Nav ─────────────────────────────────────────────────────────── */
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;
-  padding:clamp(1.2rem,3vw,2rem) clamp(1.5rem,5vw,4rem);
+  padding:clamp(1.1rem,3vw,2rem) clamp(1.2rem,5vw,4rem);
   display:flex;align-items:center;justify-content:space-between;mix-blend-mode:difference}
 .nav-logo{font-size:clamp(.85rem,1.5vw,1rem);font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   color:var(--white);text-decoration:none;cursor:pointer;background:none;border:none;font-family:var(--fd)}
+/* Desktop links */
 .nav-links{display:flex;gap:clamp(1rem,2.2vw,2rem);list-style:none;align-items:center}
 .nav-links a{font-size:clamp(.7rem,1.1vw,.85rem);font-weight:500;letter-spacing:.08em;text-transform:uppercase;
   color:var(--white);text-decoration:none;display:inline-block;overflow:hidden;height:1.2em;position:relative;cursor:pointer}
@@ -52,6 +53,92 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;
   height:auto!important;overflow:visible!important;border:none}
 .nav-resume .lbl-top{color:var(--black)!important}
 @media(max-width:640px){.nav-links{display:none}}
+
+/* ─── Hamburger button ────────────────────────────────────────────── */
+.ham-btn{
+  display:none;flex-direction:column;justify-content:center;align-items:center;
+  gap:6px;width:40px;height:40px;background:none;border:none;cursor:pointer;
+  position:relative;z-index:1200;padding:4px;
+}
+.ham-btn span{
+  display:block;width:24px;height:2px;background:var(--white);border-radius:2px;
+  transition:transform .45s var(--expo),opacity .3s,width .4s var(--expo);
+  transform-origin:center;
+}
+.ham-btn.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.ham-btn.open span:nth-child(2){opacity:0;width:0}
+.ham-btn.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:640px){.ham-btn{display:flex}}
+
+/* ─── Mobile fullscreen drawer ────────────────────────────────────── */
+.mob-drawer{
+  position:fixed;inset:0;z-index:1100;
+  background:var(--black);
+  display:flex;flex-direction:column;
+  padding:0 clamp(1.5rem,8vw,3rem);
+  /* slide in from right */
+  transform:translateX(100%);
+  transition:transform .6s var(--expo);
+  pointer-events:none;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.mob-drawer.open{transform:translateX(0);pointer-events:all}
+
+/* accent top bar */
+.mob-drawer::before{
+  content:'';position:fixed;top:0;left:0;right:0;height:3px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--expo) .25s;z-index:1;
+}
+.mob-drawer.open::before{transform:scaleX(1)}
+
+/* spacer pushes links to vertical center */
+.mob-drawer-inner{
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:100svh;padding:6rem 0 6rem;
+}
+
+/* nav link items */
+.mob-nav-list{list-style:none;display:flex;flex-direction:column;width:100%}
+.mob-nav-list li{border-bottom:1px solid var(--g700)}
+.mob-nav-list li:first-child{border-top:1px solid var(--g700)}
+
+.mob-nav-link{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;padding:.5em 0;
+  font-family:var(--fd);font-size:clamp(1.5rem,7.5vw,2.8rem);font-weight:800;
+  letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;
+  color:var(--white);text-decoration:none;cursor:pointer;
+  background:none;border:none;text-align:left;
+  transition:color .25s;
+}
+.mob-nav-link:active,.mob-nav-link:focus{color:var(--accent)}
+.mob-nav-link .mob-arrow{font-size:.45em;opacity:.4;transition:opacity .25s,transform .35s var(--expo)}
+.mob-nav-link:active .mob-arrow,.mob-nav-link:focus .mob-arrow{opacity:1;transform:translate(4px,-4px)}
+
+/* resume + socials at bottom */
+.mob-bottom{
+  display:flex;flex-direction:column;gap:1.5rem;
+  padding-top:2.5rem;border-top:1px solid var(--g700);
+  margin-top:2rem;
+}
+.mob-resume{
+  display:inline-flex;align-items:center;gap:.65rem;align-self:flex-start;
+  font-family:var(--fm);font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--black);background:var(--accent);padding:.75em 1.6em;
+  text-decoration:none;transition:opacity .25s;
+}
+.mob-resume:active{opacity:.8}
+.mob-socials{display:flex;gap:1.6rem;list-style:none;flex-wrap:wrap}
+.mob-socials a{
+  font-family:var(--fm);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--g500);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+  transition:color .25s;
+}
+.mob-socials a:active{color:var(--accent)}
+.mob-socials a svg{width:13px;height:13px;flex-shrink:0}
+.mob-socials a:hover{color:var(--accent)}
 
 /* ─── Page system ─────────────────────────────────────────────────── */
 .page{display:none}
@@ -169,11 +256,11 @@ footer{padding:clamp(5rem,12vw,10rem) clamp(1.5rem,5vw,4rem) clamp(3rem,6vw,5rem
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
 .contact-eyebrow{font-family:var(--fm);font-size:clamp(.65rem,1.2vw,.75rem);letter-spacing:.3em;text-transform:uppercase;color:var(--g500);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
 .contact-eyebrow::before{content:'';width:2rem;height:1px;background:var(--accent);display:inline-block}
-.contact-heading{font-size:clamp(3rem,9vw,9rem);font-weight:800;line-height:.88;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:clamp(1.5rem,3vw,2.5rem);overflow:hidden}
+.contact-heading{font-size:clamp(2.2rem,7vw,8rem);font-weight:800;line-height:.9;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:clamp(1.5rem,3vw,2.5rem);overflow:hidden}
 .contact-heading .ch{display:inline-block}
 
 /* availability pulse */
-.avail-badge{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--fm);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:2.2rem}
+.avail-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fm);font-size:clamp(.6rem,3vw,.65rem);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;white-space:nowrap}
 .avail-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.65)}}
 
@@ -235,19 +322,81 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
 <!-- ─── Nav ───────────────────────────────────────────────────────── -->
 <nav id="navbar">
   <button class="nav-logo" id="nav-logo-btn">Jatin.sh</button>
+
+  <!-- Desktop links -->
   <ul class="nav-links">
     <li><a href="#about"  class="nav-anchor"><span class="lbl-top">About</span><span class="lbl-bot">About</span></a></li>
     <li><a href="#work"   class="nav-anchor"><span class="lbl-top">Work</span><span class="lbl-bot">Work</span></a></li>
     <li><a href="#stats"  class="nav-anchor"><span class="lbl-top">Skills</span><span class="lbl-bot">Skills</span></a></li>
     <li><a id="nav-contact-btn" style="cursor:pointer"><span class="lbl-top">Contact</span><span class="lbl-bot">Contact</span></a></li>
     <li>
-      <!-- ★ REPLACE YOUR_RESUME_ID with your Google Drive file ID -->
       <a href="https://docs.google.com/document/d/1AwdwNrpl4Am8QpUG5KZMT_biLFPmwUmxg52JP6YqPPQ/edit?usp=drive_link" target="_blank" rel="noopener" class="nav-resume">
         <span class="lbl-top">Resume ↗</span>
       </a>
     </li>
   </ul>
+
+  <!-- Mobile hamburger -->
+  <button class="ham-btn" id="ham-btn" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- ─── Mobile Fullscreen Drawer ──────────────────────────────────── -->
+<div class="mob-drawer" id="mob-drawer" aria-hidden="true">
+  <div class="mob-drawer-inner">
+    <ul class="mob-nav-list">
+      <li>
+        <a href="#about" class="mob-nav-link mob-anchor">
+          About <span class="mob-arrow">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="#work" class="mob-nav-link mob-anchor">
+          Work <span class="mob-arrow">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="#stats" class="mob-nav-link mob-anchor">
+          Skills <span class="mob-arrow">↗</span>
+        </a>
+      </li>
+      <li>
+        <button class="mob-nav-link" id="mob-contact-btn">
+          Contact <span class="mob-arrow">↗</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="mob-bottom">
+      <a href="https://docs.google.com/document/d/1AwdwNrpl4Am8QpUG5KZMT_biLFPmwUmxg52JP6YqPPQ/edit?usp=drive_link"
+         target="_blank" rel="noopener" class="mob-resume">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        View Resume ↗
+      </a>
+      <ul class="mob-socials">
+        <li>
+          <a href="https://github.com/Jatin804" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C8.422 19.57 7.372 19.2 7.372 19.2c-1.088-.744.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.216.69.825.573C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/jatin-reddy-4a0223397" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href="mailto:ljatinl.reddy@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
 
 <!-- ══════════════════  MAIN PAGE  ═════════════════════ -->
 <div id="page-main" class="page active">
@@ -271,7 +420,7 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
   <p class="about-label"><span>01</span> About</p>
   <div>
     <p class="about-text" id="about-text">
-      I architect cloud systems that are meant to scale. Specialising in AWS, Terraform HCL, and Jenkins CI/CD pipelines — I turn manual workflows into self-healing, automated machines. Linux is my playground and Bash is my pen.
+      With 2+ years of experience, I architect cloud systems that are meant to scale. Specialising in AWS, Terraform HCL, and Jenkins CI/CD pipelines — I turn manual workflows into self-healing, automated machines. Linux is my playground and Bash is my pen.
     </p>
     <div class="about-skills">
       <span class="skill-pill">AWS EC2 / S3 / VPC</span><span class="skill-pill">Terraform HCL</span>
@@ -298,7 +447,7 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
         <div class="project-right"><div class="project-tags"><span>Terraform</span><span>AWS</span><span>VPC</span></div><span class="project-arrow">↗</span></div>
       </div>
     </li>
-    <li class="project-item" data-href="https://github.com/Jatin804/AWS_EC2_k8s_Docker_Cluster.git"><div class="project-bg"></div>
+    <li class="project-item" data-href="https://github.com/Jatin804/AWS_EC2_k8s_Docker_Cluster"><div class="project-bg"></div>
       <div class="project-item-inner">
         <span class="project-num">002</span><h3 class="project-title">Jenkins Zero-Downtime Pipeline</h3>
         <div class="project-right"><div class="project-tags"><span>Jenkins</span><span>Docker</span><span>CI/CD</span></div><span class="project-arrow">↗</span></div>
@@ -306,13 +455,13 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
     </li>
     <li class="project-item" data-href="https://github.com/Jatin804/K8s_Automation"><div class="project-bg"></div>
       <div class="project-item-inner">
-        <span class="project-num">003</span><h3 class="project-title">K8s Full Automated Microservices</h3>
-        <div class="project-right"><div class="project-tags"><span>Kubernetes</span><span>Helm</span><span>AWS EKS</span></div><span class="project-arrow">↗</span></div>
+        <span class="project-num">003</span><h3 class="project-title">K8s Automated Microservices & Installation</h3>
+        <div class="project-right"><div class="project-tags"><span>Kubernetes</span><span>Ansible</span><span>AWS Custom</span></div><span class="project-arrow">↗</span></div>
       </div>
     </li>
-    <li class="project-item" data-href="https://github.com/Jatin804/Small_Projects.git"><div class="project-bg"></div>
+    <li class="project-item" data-href="https://github.com/Jatin804/Small_Projects"><div class="project-bg"></div>
       <div class="project-item-inner">
-        <span class="project-num">004</span><h3 class="project-title">Bash Automation Toolkits</h3>
+        <span class="project-num">004</span><h3 class="project-title">Bash Automation Toolkit</h3>
         <div class="project-right"><div class="project-tags"><span>Bash</span><span>Linux</span><span>Cron</span></div><span class="project-arrow">↗</span></div>
       </div>
     </li>
@@ -343,7 +492,7 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
         </a>
       </li>
       <li>
-        <a href="https://www.linkedin.com/in/jatin-reddy-4a0223397/" target="_blank" rel="noopener" title="LinkedIn">
+        <a href="https://www.linkedin.com/in/jatin-reddy-4a0223397" target="_blank" rel="noopener" title="LinkedIn">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           LinkedIn
         </a>
@@ -383,7 +532,7 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
       <div class="ci-block">
         <div><p class="ci-label">Email</p><a href="mailto:ljatinl.reddy@gmail.com" class="ci-val">ljatinl.reddy@gmail.com</a></div>
         <div><p class="ci-label">Location</p><span class="ci-val">India — Remote worldwide</span></div>
-        <div><p class="ci-label">Response time</p><span class="ci-val">Within 6-12 hours</span></div>
+        <div><p class="ci-label">Response time</p><span class="ci-val">Within 24 hours</span></div>
       </div>
 
       <!-- Social buttons -->
@@ -392,7 +541,7 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C8.422 19.57 7.372 19.2 7.372 19.2c-1.088-.744.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.216.69.825.573C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
           GitHub
         </a>
-        <a href="https://www.linkedin.com/in/jatin-reddy-4a0223397/" target="_blank" rel="noopener" class="csoc-btn">
+        <a href="https://www.linkedin.com/in/jatin-reddy-4a0223397" target="_blank" rel="noopener" class="csoc-btn">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           LinkedIn
         </a>
@@ -463,14 +612,24 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
 <script>
 'use strict';
 // ═══════════════════════════════════════════════════════════════════
-//  GSAP + Lenis bootstrap
+//  GSAP bootstrap
 // ═══════════════════════════════════════════════════════════════════
 gsap.registerPlugin(ScrollTrigger, CustomEase);
 CustomEase.create('expo', '0.19,1,0.22,1');
 
+// ── Touch detection (used throughout) ──────────────────────────────
+const isTouch = () => window.matchMedia('(hover:none)').matches;
+
 let lenis = null;
 
 function initLenis() {
+  // On touch/mobile devices, Lenis intercepts native scroll and breaks it.
+  // Use native scroll on those devices; Lenis only on desktop.
+  if (isTouch()) {
+    // Sync ScrollTrigger with native scroll instead
+    window.addEventListener('scroll', () => ScrollTrigger.update(), { passive: true });
+    return;
+  }
   if (lenis) { lenis.destroy(); lenis = null; }
   lenis = new Lenis({
     duration: 1.4,
@@ -479,14 +638,102 @@ function initLenis() {
     wheelMultiplier: 0.9,
     touchMultiplier: 1.5,
   });
-  // Hook Lenis into GSAP's RAF loop — single source of truth
   gsap.ticker.add(time => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
-  // Keep ScrollTrigger positions in sync with Lenis virtual scroll
   lenis.on('scroll', ScrollTrigger.update);
 }
 
-const isTouch = () => window.matchMedia('(hover:none)').matches;
+// Unified smooth scroll to element
+function smoothScrollTo(target, offset = -80) {
+  if (!target) return;
+  if (lenis) {
+    lenis.scrollTo(target, {
+      offset,
+      duration: 1.4,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    });
+  } else {
+    // Native fallback for touch devices
+    const top = target.getBoundingClientRect().top + window.scrollY + offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Hamburger / Mobile Drawer
+// ═══════════════════════════════════════════════════════════════════
+const hamBtn   = document.getElementById('ham-btn');
+const mobDrawer = document.getElementById('mob-drawer');
+let drawerOpen = false;
+
+function openDrawer() {
+  drawerOpen = true;
+  hamBtn.classList.add('open');
+  hamBtn.setAttribute('aria-expanded', 'true');
+  mobDrawer.classList.add('open');
+  mobDrawer.setAttribute('aria-hidden', 'false');
+  // Prevent page scroll behind drawer
+  document.body.style.overflow = 'hidden';
+  // Animate list items in
+  gsap.fromTo('.mob-nav-list li', 
+    { y: 18, opacity: 0 },
+    { y: 0, opacity: 1, stagger: 0.06, duration: 0.5, ease: 'expo', delay: 0.18 }
+  );
+  gsap.fromTo('.mob-bottom',
+    { y: 16, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.45, ease: 'expo', delay: 0.5 }
+  );
+}
+
+function closeDrawer() {
+  drawerOpen = false;
+  hamBtn.classList.remove('open');
+  hamBtn.setAttribute('aria-expanded', 'false');
+  mobDrawer.classList.remove('open');
+  mobDrawer.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function toggleDrawer() {
+  drawerOpen ? closeDrawer() : openDrawer();
+}
+
+hamBtn.addEventListener('click', toggleDrawer);
+
+// Close on backdrop tap (outside drawer inner)
+mobDrawer.addEventListener('click', e => {
+  if (e.target === mobDrawer) closeDrawer();
+});
+
+// Close on ESC
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && drawerOpen) closeDrawer();
+});
+
+// ── Mobile contact button ──────────────────────────────────────────
+document.getElementById('mob-contact-btn').addEventListener('click', () => {
+  closeDrawer();
+  setTimeout(() => showPage('page-contact'), 350);
+});
+
+// ── Mobile nav anchor links ────────────────────────────────────────
+document.querySelectorAll('.mob-anchor').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const sectionId = a.getAttribute('href');
+    closeDrawer();
+    // Wait for drawer to close, then navigate/scroll
+    setTimeout(() => {
+      const onMain = document.getElementById('page-main').classList.contains('active');
+      if (onMain) {
+        const target = document.querySelector(sectionId);
+        smoothScrollTo(target);
+      } else {
+        showPage('page-main', sectionId);
+      }
+    }, 400);
+  });
+});
 
 // ═══════════════════════════════════════════════════════════════════
 //  Inline SplitType (no external dep)
@@ -551,13 +798,25 @@ class ST {
 // ═══════════════════════════════════════════════════════════════════
 //  Page routing
 // ═══════════════════════════════════════════════════════════════════
-function showPage(id) {
+let pendingScrollId = null;
+
+function showPage(id, scrollTargetId) {
+  pendingScrollId = scrollTargetId || null;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0, 0);
   if (lenis) lenis.scrollTo(0, { immediate: true });
-  setTimeout(() => ScrollTrigger.refresh(), 60);
-  if (id === 'page-contact') animateContact();
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh();
+    requestAnimationFrame(() => {
+      if (pendingScrollId) {
+        const target = document.querySelector(pendingScrollId);
+        smoothScrollTo(target);
+        pendingScrollId = null;
+      }
+      if (id === 'page-contact') animateContact();
+    });
+  });
 }
 
 document.getElementById('nav-logo-btn').addEventListener('click',    () => showPage('page-main'));
@@ -565,34 +824,29 @@ document.getElementById('nav-contact-btn').addEventListener('click', () => showP
 document.getElementById('hero-contact-btn').addEventListener('click',() => showPage('page-contact'));
 document.getElementById('back-btn').addEventListener('click',        () => showPage('page-main'));
 
-// Anchor scroll links
+// Desktop anchor links
 document.querySelectorAll('.nav-anchor').forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault();
-    const id = a.getAttribute('href');
-    const target = document.querySelector(id);
-    if (!document.getElementById('page-main').classList.contains('active')) {
-      showPage('page-main');
-      setTimeout(() => { if (target && lenis) lenis.scrollTo(target, { offset: -80, duration: 1.6 }); }, 120);
-    } else if (target && lenis) {
-      lenis.scrollTo(target, { offset: -80, duration: 1.6, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    const sectionId = a.getAttribute('href');
+    const onMain = document.getElementById('page-main').classList.contains('active');
+    if (onMain) {
+      smoothScrollTo(document.querySelector(sectionId));
+    } else {
+      showPage('page-main', sectionId);
     }
   });
 });
 
 // ═══════════════════════════════════════════════════════════════════
-//  Contact form → mailto (no backend needed)
+//  Contact form → mailto
 // ═══════════════════════════════════════════════════════════════════
 document.getElementById('contact-form').addEventListener('submit', function(e) {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
-  const name    = v('cf-name');
-  const email   = v('cf-email');
-  const company = v('cf-company');
-  const subject = v('cf-subject');
-  const message = v('cf-message');
+  const name = v('cf-name'), email = v('cf-email'),
+        company = v('cf-company'), subject = v('cf-subject'), message = v('cf-message');
 
-  // validate
   let ok = true;
   [['cf-name', name], ['cf-email', email], ['cf-subject', subject], ['cf-message', message]]
     .forEach(([id, val]) => {
@@ -616,8 +870,8 @@ document.getElementById('contact-form').addEventListener('submit', function(e) {
 //  Preloader
 // ═══════════════════════════════════════════════════════════════════
 function initPreloader() {
-  const numEl  = document.getElementById('pre-num');
-  const barEl  = document.getElementById('pre-bar');
+  const numEl = document.getElementById('pre-num');
+  const barEl = document.getElementById('pre-bar');
   const loader = document.getElementById('preloader');
   const spans  = document.querySelectorAll('#pre-txt span');
 
@@ -652,7 +906,7 @@ function initPreloader() {
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  Site init (post-preloader)
+//  Site init
 // ═══════════════════════════════════════════════════════════════════
 function initSite() {
   initLenis();
@@ -666,13 +920,25 @@ function initSite() {
 function initNav() {
   const nav = document.getElementById('navbar');
   gsap.from(nav, { yPercent: -100, duration: 1, ease: 'expo', delay: .1 });
-  lenis.on('scroll', ({ scroll, direction }) => {
+
+  // Hide/show on scroll — works with both Lenis and native
+  let lastY = 0;
+  const handleScroll = (scrollY) => {
+    const dir = scrollY > lastY ? 1 : -1;
+    lastY = scrollY;
+    if (drawerOpen) return; // never hide when drawer is open
     gsap.to(nav, {
-      yPercent: scroll > 100 && direction === 1 ? -115 : 0,
-      duration: direction === 1 ? .45 : .6,
+      yPercent: scrollY > 100 && dir === 1 ? -115 : 0,
+      duration: dir === 1 ? .45 : .6,
       ease: 'expo',
     });
-  });
+  };
+
+  if (lenis) {
+    lenis.on('scroll', ({ scroll, direction }) => handleScroll(scroll));
+  } else {
+    window.addEventListener('scroll', () => handleScroll(window.scrollY), { passive: true });
+  }
 }
 
 function initHero() {
@@ -695,7 +961,6 @@ function initHero() {
   gsap.from('.hero-tag',  { yPercent: 100, opacity: 0, duration: 1, ease: 'expo', delay: .5 });
   gsap.from('.hero-desc, .hero-cta, .scroll-hint', { y: 30, opacity: 0, stagger: .1, duration: 1, ease: 'expo', delay: .7 });
 
-  // Desktop-only hover wave
   if (!isTouch()) {
     const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
     heroTitle.addEventListener('mouseenter', () => {
@@ -720,7 +985,7 @@ function initAbout() {
     scrollTrigger: { trigger: el, start: 'top 80%' } });
   gsap.from('.about-label', { opacity: 0, x: -20, duration: .8, ease: 'expo',
     scrollTrigger: { trigger: '#about', start: 'top 75%' } });
-  gsap.from('.skill-pill',  { opacity: 0, y: 20, stagger: .05, duration: .6, ease: 'expo',
+  gsap.from('.skill-pill', { opacity: 0, y: 20, stagger: .05, duration: .6, ease: 'expo',
     scrollTrigger: { trigger: '.about-skills', start: 'top 85%' } });
 }
 
@@ -732,7 +997,6 @@ function initWork() {
     gsap.from(item, { opacity: 0, y: 40, duration: .8, ease: 'expo', delay: i * .07,
       scrollTrigger: { trigger: item, start: 'top 85%' } });
 
-    // Open the repo URL stored in data-href on click
     const repoUrl = item.dataset.href;
     if (repoUrl) {
       item.addEventListener('click', () => window.open(repoUrl, '_blank', 'noopener,noreferrer'));
@@ -760,12 +1024,11 @@ function initFooter() {
     scrollTrigger: { trigger: fb, start: 'top 85%' } });
   gsap.from('.footer-cta-label', { opacity: 0, x: -20, duration: .7, ease: 'expo',
     scrollTrigger: { trigger: 'footer', start: 'top 80%' } });
-  gsap.from('.footer-email',     { opacity: 0, y: 20, duration: .7, delay: .15, ease: 'expo',
+  gsap.from('.footer-email', { opacity: 0, y: 20, duration: .7, delay: .15, ease: 'expo',
     scrollTrigger: { trigger: 'footer', start: 'top 80%' } });
-  // Stagger the three social links in footer
   gsap.from('.footer-socials li', { opacity: 0, y: 20, stagger: .1, duration: .7, ease: 'expo',
     scrollTrigger: { trigger: '.footer-socials', start: 'top 92%' } });
-  gsap.from('.footer-bottom',    { opacity: 0, y: 20, duration: .7, delay: .3, ease: 'expo',
+  gsap.from('.footer-bottom', { opacity: 0, y: 20, duration: .7, delay: .3, ease: 'expo',
     scrollTrigger: { trigger: '.footer-bottom', start: 'top 95%' } });
 }
 
@@ -813,5 +1076,7 @@ function animateContact() {
 // ═══════════════════════════════════════════════════════════════════
 window.addEventListener('DOMContentLoaded', initPreloader);
 </script>
+
+
 </body>
 </html>
