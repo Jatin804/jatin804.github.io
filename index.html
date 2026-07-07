@@ -54,7 +54,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;
 #pre-bar{position:absolute;bottom:0;left:0;height:3px;background:var(--black);width:0}
 
 /* ─── Nav ─────────────────────────────────────────────────────────── */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;
+nav{position:fixed;top:0;left:0;right:0;z-index:1150;
   padding:clamp(1.1rem,3vw,2rem) clamp(1.2rem,5vw,4rem);
   display:flex;align-items:center;justify-content:space-between;mix-blend-mode:difference}
 .nav-logo{font-size:clamp(.85rem,1.5vw,1rem);font-weight:700;letter-spacing:.1em;text-transform:uppercase;
@@ -70,7 +70,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;
   padding:.48em 1.1em!important;background:var(--accent)!important;color:var(--black)!important;
   height:auto!important;overflow:visible!important;border:none}
 .nav-resume .lbl-top{color:var(--black)!important}
-@media(max-width:640px){.nav-links{display:none}}
+@media(max-width:900px){.nav-links{display:none}}
 
 /* ─── Hamburger ──────────────────────────────────────────────────── */
 .ham-btn{
@@ -83,7 +83,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;
 .ham-btn.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .ham-btn.open span:nth-child(2){opacity:0;width:0}
 .ham-btn.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-@media(max-width:640px){.ham-btn{display:flex}}
+@media(max-width:900px){.ham-btn{display:flex}}
 
 /* ─── Mobile drawer ──────────────────────────────────────────────── */
 .mob-drawer{
@@ -92,6 +92,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;
   transform:translateX(100%);transition:transform .6s var(--expo);
   pointer-events:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
 }
+.drawer-close-btn{
+  position:absolute;top:clamp(1.1rem,3vw,2rem);right:clamp(1.2rem,5vw,4rem);
+  width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+  background:none;border:1px solid var(--g700);border-radius:50%;cursor:pointer;
+  color:var(--white);z-index:1200;transition:border-color .3s,color .3s,transform .3s var(--expo);
+}
+.drawer-close-btn svg{width:16px;height:16px}
+.drawer-close-btn:hover,.drawer-close-btn:focus-visible{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
 .mob-drawer.open{transform:translateX(0);pointer-events:all}
 .mob-drawer::before{content:'';position:fixed;top:0;left:0;right:0;height:3px;
   background:var(--accent);transform:scaleX(0);transform-origin:left;
@@ -176,6 +184,30 @@ section{position:relative}
 .skill-pills{display:flex;flex-wrap:wrap;gap:.5rem}
 .skill-pill{font-family:var(--fm);font-size:clamp(.62rem,1vw,.72rem);letter-spacing:.1em;text-transform:uppercase;padding:.45em 1em;border:1px solid var(--g700);color:var(--g400);transition:border-color .3s,color .3s,background .3s;white-space:nowrap}
 .skill-pill:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ─── Experience ──────────────────────────────────────────────────── */
+#experience{padding:clamp(5rem,12vw,10rem) clamp(1.5rem,5vw,4rem)}
+.exp-header{margin-bottom:clamp(3rem,6vw,5rem)}
+.exp-header h2{font-family:var(--fm);font-size:clamp(.65rem,1.2vw,.75rem);letter-spacing:.3em;text-transform:uppercase;color:var(--g500)}
+.exp-header h2 span{color:var(--accent);margin-right:.5rem}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:clamp(2.5rem,5vw,4rem)}
+.exp-item{position:relative;padding-left:clamp(1.5rem,3vw,2.5rem);border-left:1px solid var(--g700)}
+.exp-item::before{content:'';position:absolute;left:-4.5px;top:.35rem;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.exp-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.75rem;margin-bottom:.5rem}
+.exp-role-wrap{display:flex;flex-direction:column;gap:.25rem}
+.exp-role{font-size:clamp(1.05rem,2.2vw,1.5rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.exp-company{font-family:var(--fm);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.exp-dates{font-family:var(--fm);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g500);white-space:nowrap}
+.exp-desc{font-family:var(--fm);font-size:clamp(.68rem,1vw,.78rem);line-height:1.8;color:var(--g400);max-width:65ch;margin-bottom:1.25rem}
+.exp-projects-label{font-family:var(--fm);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--g500);margin-bottom:.9rem;display:flex;align-items:center;gap:.6rem}
+.exp-projects-label::after{content:'';flex:1;height:1px;background:var(--g700)}
+.exp-projects{display:flex;flex-direction:column;gap:1px;background:var(--g700);border:1px solid var(--g700)}
+.exp-project{background:var(--black);padding:clamp(1rem,2vw,1.5rem);transition:background .3s}
+.exp-project:hover{background:#111}
+.exp-project-title{font-size:clamp(.9rem,1.5vw,1.05rem);font-weight:700;letter-spacing:-.01em;margin-bottom:.4rem}
+.exp-project-desc{font-family:var(--fm);font-size:clamp(.65rem,1vw,.72rem);line-height:1.7;color:var(--g500);max-width:60ch;margin-bottom:.6rem}
+.exp-project-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.exp-project-tags span{font-family:var(--fm);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:.28em .65em;border:1px solid var(--g700);color:var(--g500)}
 
 /* ─── Certifications ─────────────────────────────────────────────── */
 #certifications{padding:clamp(5rem,12vw,10rem) clamp(1.5rem,5vw,4rem)}
@@ -376,8 +408,9 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
   <button class="nav-logo" id="nav-logo-btn">Jatin.sh</button>
   <ul class="nav-links">
     <li><a href="#about"          class="nav-anchor"><span class="lbl-top">About</span><span class="lbl-bot">About</span></a></li>
+    <li><a href="#experience"     class="nav-anchor"><span class="lbl-top">Experiences</span><span class="lbl-bot">Experiences</span></a></li>
     <li><a href="#certifications" class="nav-anchor"><span class="lbl-top">Certs</span><span class="lbl-bot">Certs</span></a></li>
-    <li><a href="#work"           class="nav-anchor"><span class="lbl-top">Work</span><span class="lbl-bot">Work</span></a></li>
+    <li><a href="#work"           class="nav-anchor"><span class="lbl-top">Projects</span><span class="lbl-bot">Projects</span></a></li>
     <li><a href="#principles"     class="nav-anchor"><span class="lbl-top">Principles</span><span class="lbl-bot">Principles</span></a></li>
     <li><a id="nav-contact-btn" style="cursor:pointer"><span class="lbl-top">Contact</span><span class="lbl-bot">Contact</span></a></li>
     <li>
@@ -393,11 +426,15 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
 
 <!-- ─── Mobile Drawer ─────────────────────────────────────────────── -->
 <div class="mob-drawer" id="mob-drawer" aria-hidden="true">
+  <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
   <div class="mob-drawer-inner">
     <ul class="mob-nav-list">
       <li><a href="#about"          class="mob-nav-link mob-anchor">About <span class="mob-arrow">↗</span></a></li>
+      <li><a href="#experience"     class="mob-nav-link mob-anchor">Experiences <span class="mob-arrow">↗</span></a></li>
       <li><a href="#certifications" class="mob-nav-link mob-anchor">Certs <span class="mob-arrow">↗</span></a></li>
-      <li><a href="#work"           class="mob-nav-link mob-anchor">Work <span class="mob-arrow">↗</span></a></li>
+      <li><a href="#work"           class="mob-nav-link mob-anchor">Projects <span class="mob-arrow">↗</span></a></li>
       <li><a href="#principles"     class="mob-nav-link mob-anchor">Principles <span class="mob-arrow">↗</span></a></li>
       <li><button class="mob-nav-link" id="mob-contact-btn">Contact <span class="mob-arrow">↗</span></button></li>
     </ul>
@@ -515,10 +552,69 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
 
 <div class="divider"></div>
 
-<!-- ─── 3. Certifications ─────────────────────────────────────────── -->
+<!-- ─── 3. Experience ──────────────────────────────────────────────── -->
+<section id="experience">
+  <div class="exp-header">
+    <h2><span>02</span> Experiences</h2>
+  </div>
+  <ul class="exp-list">
+
+    <!-- Company 1 — replace with your real role/company details -->
+    <li class="exp-item">
+      <div class="exp-top">
+        <div class="exp-role-wrap">
+          <h3 class="exp-role">Cloud &amp; DevOps Engineer Intern</h3>
+          <p class="exp-company">Company Name Pvt. Ltd.</p>
+        </div>
+        <span class="exp-dates">Jan 2025 — Present</span>
+      </div>
+      <p class="exp-desc">Brief summary of your responsibilities at this company — e.g. owned AWS infrastructure provisioning, built CI/CD pipelines, and maintained Kubernetes clusters for production workloads.</p>
+
+      <p class="exp-projects-label">Projects</p>
+      <div class="exp-projects">
+        <div class="exp-project">
+          <h4 class="exp-project-title">Internal Deployment Automation Pipeline</h4>
+          <p class="exp-project-desc">Describe a project you worked on at this company — what it did, the problem it solved, and your role in building it.</p>
+          <div class="exp-project-tags"><span>Terraform</span><span>Jenkins</span><span>AWS</span></div>
+        </div>
+        <div class="exp-project">
+          <h4 class="exp-project-title">Kubernetes Cluster Migration</h4>
+          <p class="exp-project-desc">Describe another project — e.g. migrated legacy services to EKS, reducing downtime and improving scalability.</p>
+          <div class="exp-project-tags"><span>Kubernetes</span><span>Docker</span><span>Helm</span></div>
+        </div>
+      </div>
+    </li>
+
+    <!-- Company 2 — replace with your real role/company details -->
+    <li class="exp-item">
+      <div class="exp-top">
+        <div class="exp-role-wrap">
+          <h3 class="exp-role">Systems Administration Intern</h3>
+          <p class="exp-company">Another Company Ltd.</p>
+        </div>
+        <span class="exp-dates">Jun 2024 — Dec 2024</span>
+      </div>
+      <p class="exp-desc">Brief summary of your responsibilities at this company — e.g. Linux server administration, automation scripting, and monitoring setup.</p>
+
+      <p class="exp-projects-label">Projects</p>
+      <div class="exp-projects">
+        <div class="exp-project">
+          <h4 class="exp-project-title">Automated Server Monitoring Setup</h4>
+          <p class="exp-project-desc">Describe a project you worked on at this company, including tools used and measurable impact.</p>
+          <div class="exp-project-tags"><span>Bash</span><span>Prometheus</span><span>Grafana</span></div>
+        </div>
+      </div>
+    </li>
+
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 4. Certifications ─────────────────────────────────────────── -->
 <section id="certifications">
   <div class="certs-header">
-    <h2><span>02</span> Certifications</h2>
+    <h2><span>03</span> Certifications</h2>
   </div>
   <div class="certs-grid">
 
@@ -551,10 +647,10 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
 
 <div class="divider"></div>
 
-<!-- ─── 4. Projects ───────────────────────────────────────────────── -->
+<!-- ─── 5. Projects ───────────────────────────────────────────────── -->
 <section id="work">
   <div class="work-header">
-    <h2><span>03</span> Projects That I Worked In</h2>
+    <h2><span>04</span> Projects That I Worked In</h2>
     <span class="work-count">(004)</span>
   </div>
   <ul class="project-list">
@@ -684,10 +780,10 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
 
 <div class="divider"></div>
 
-<!-- ─── 5. Infrastructure Design Principles ───────────────────────── -->
+<!-- ─── 6. Infrastructure Design Principles ───────────────────────── -->
 <section id="principles">
   <div class="principles-header">
-    <h2><span>04</span> Infrastructure Design Principles</h2>
+    <h2><span>05</span> Infrastructure Design Principles</h2>
   </div>
   <div class="principles-grid">
 
@@ -908,7 +1004,6 @@ select.form-ctrl option{background:var(--black);color:var(--white)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 
 <script>
 'use strict';
@@ -922,19 +1017,11 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion:re
 let lenis = null;
 
 function initLenis() {
-  if (isTouch()) {
-    window.addEventListener('scroll', () => ScrollTrigger.update(), { passive: true });
-    return;
-  }
-  if (lenis) { lenis.destroy(); lenis = null; }
-  lenis = new Lenis({
-    duration: 1.4,
-    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.5,
-  });
-  gsap.ticker.add(time => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
-  lenis.on('scroll', ScrollTrigger.update);
+  // Lenis (JS-driven smooth scroll) removed: it was the main source of
+  // scroll lag/jank. Native scrolling is used instead; every feature that
+  // depended on `lenis` already has a native fallback (see smoothScrollTo,
+  // initNav, showPage below), so nothing else changes.
+  window.addEventListener('scroll', () => ScrollTrigger.update(), { passive: true });
 }
 
 function smoothScrollTo(target, offset = -80) {
@@ -973,6 +1060,7 @@ function closeDrawer() {
 }
 
 hamBtn.addEventListener('click', () => drawerOpen ? closeDrawer() : openDrawer());
+document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
 mobDrawer.addEventListener('click', e => { if (e.target === mobDrawer) closeDrawer(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawerOpen) closeDrawer(); });
 
@@ -1176,6 +1264,7 @@ function initSite() {
   initNav();
   initHero();
   initAbout();
+  initExperience();
   initWork();
   initPrinciples();
   initFooter();
@@ -1251,6 +1340,18 @@ function initAbout() {
     scrollTrigger: { trigger: '.about-philosophy', start: 'top 85%' } });
   gsap.from('.skill-category', { opacity: 0, y: 20, stagger: .08, duration: .7, ease: 'expo',
     scrollTrigger: { trigger: '.skills-grid', start: 'top 85%' } });
+}
+
+function initExperience() {
+  if (prefersReducedMotion()) return;
+  gsap.from('.exp-header', { opacity: 0, y: 30, duration: .8, ease: 'expo',
+    scrollTrigger: { trigger: '#experience', start: 'top 80%' } });
+  document.querySelectorAll('.exp-item').forEach((item, i) => {
+    gsap.from(item, { opacity: 0, y: 30, duration: .8, ease: 'expo', delay: i * .06,
+      scrollTrigger: { trigger: item, start: 'top 85%' } });
+    gsap.from(item.querySelectorAll('.exp-project'), { opacity: 0, y: 16, stagger: .08, duration: .6, ease: 'expo',
+      scrollTrigger: { trigger: item, start: 'top 78%' } });
+  });
 }
 
 function initWork() {
