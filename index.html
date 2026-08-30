@@ -178,6 +178,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .menu-overlay.active .menu-links li:nth-child(3) { transition-delay: 0.4s; }
 .menu-overlay.active .menu-links li:nth-child(4) { transition-delay: 0.5s; }
 .menu-overlay.active .menu-links li:nth-child(5) { transition-delay: 0.6s; }
+.menu-overlay.active .menu-links li:nth-child(6) { transition-delay: 0.7s; }
 .menu-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; }
 .menu-social { display: flex; gap: 1.5rem; align-items: center; }
 .menu-social a { color: var(--white); transition: opacity 0.3s, transform 0.2s; display: inline-flex; }
@@ -487,7 +488,8 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
   <div class="menu-links-container">
     <ul class="menu-links">
       <li><span>Home</span><a href="index.html">HOME</a></li>
-      <li><span>Experience</span><a href="#experience">ABOUT</a></li>
+      <li><span>About</span><a href="#about">ABOUT</a></li>
+      <li><span>Experience</span><a href="#experience">EXPERIENCE</a></li>
       <li><span>Selected Work</span><a href="projects.html">PROJECTS</a></li>
       <li><span>Get in Touch</span><a href="contact.html">CONTACT</a></li>
       <li><span>Download</span><a href="docs-v/Resume.pdf" target="_blank">RESUME</a></li>
@@ -766,18 +768,6 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
       .to('.scroll-text', { opacity: 1, duration: 0.6 }, 1.3);
   }
 
-  /* ─── Enhanced Scroll Reveals (3D tilt from slide-on-slide.html) ─── */
-  gsap.utils.toArray('.rv').forEach(function(el) {
-    gsap.fromTo(el,
-      { opacity: 0, y: 40, rotateX: 4, transformOrigin: 'bottom center' },
-      {
-        opacity: 1, y: 0, rotateX: 0,
-        duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 88%' }
-      }
-    );
-  });
-
   /* ─── Experience Card Stack (from slide-on-slide.html) ─── */
   /* Only on desktop — mobile gets normal stacked layout */
   if (window.innerWidth >= 768) {
@@ -795,6 +785,7 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
       /* Switch to stack mode */
       expList.style.position = 'relative';
       expList.style.height = maxH + 'px';
+      expList.style.perspective = '1500px';
       card1.style.position = 'absolute';
       card1.style.top = '0';
       card1.style.left = '0';
@@ -837,6 +828,18 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
         }, 0);
     }
   }
+
+  /* ─── Enhanced Scroll Reveals (3D tilt from slide-on-slide.html) ─── */
+  gsap.utils.toArray('.rv').forEach(function(el) {
+    gsap.fromTo(el,
+      { opacity: 0, y: 40, rotateX: 4, transformOrigin: 'bottom center' },
+      {
+        opacity: 1, y: 0, rotateX: 0,
+        duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' }, onComplete: () => { el.classList.remove('rv'); gsap.set(el, {clearProps: 'all'}); }
+      }
+    );
+  });
 
   /* ─── Mouse Parallax on Hero (lerp from side-scrolling examples) ─── */
   if (!('ontouchstart' in window)) {
@@ -888,7 +891,7 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
   }
   requestAnimationFrame(render);
 
-  const interactables = document.querySelectorAll('a, button, .nav-btn, .burger-btn, .cert-card, .proj-card, .menu-close-btn, .exp-box, .box');
+  const interactables = document.querySelectorAll('a, button, .nav-btn, .burger-btn, .cert-card, .proj-card, .menu-close-btn, .exp-box, .box, .f-input, .f-area');
   interactables.forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
