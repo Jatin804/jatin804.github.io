@@ -5,3 +5,5 @@
 *.log
 *.DS_Store
 node_modules/
+examples/
+branch_info.txt
