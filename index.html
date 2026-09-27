@@ -7,7 +7,7 @@
 <title>Jatin.sh — Cloud & DevOps Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ══════════════════════════════════════════════════
    DESIGN TOKENS (unified across all pages)
@@ -23,7 +23,7 @@
   --white: #ffffff;
   --font-wide: 'Syne', sans-serif;
   --font-mono: 'Space Mono', monospace;
-  --font-sans: 'Inter', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
   --sh-sm: 0 4px 16px rgba(0,0,0,0.04);
   --sh-md: 0 8px 40px rgba(0,0,0,0.06);
   --sh-lg: 0 24px 60px rgba(0,0,0,0.08);
@@ -257,17 +257,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .btn-outline:hover { border-color: var(--text); background: rgba(0,0,0,0.05); transform: translateY(-2px); }
 
-.scroll-text {
-  position: absolute; right: 0; bottom: 3.5rem;
-  font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted);
-  letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.4s;
-  transform: rotate(90deg); transform-origin: right bottom;
-}
 
 /* ══════════════════════════════════════════════════
    SHARED SECTION STYLES
    ══════════════════════════════════════════════════ */
-section.fluid-sec { padding: clamp(4rem, 8vw, 8rem) var(--pad); width: 100%; }
+section.fluid-sec { padding: clamp(3rem, 5vw, 5rem) var(--pad); width: 100%; }
 .sec-head {
   font-family: var(--font-wide);
   font-size: clamp(2.2rem,6vw,5rem); font-weight: 800;
@@ -285,14 +279,14 @@ section.fluid-sec { padding: clamp(4rem, 8vw, 8rem) var(--pad); width: 100%; }
    ══════════════════════════════════════════════════ */
 .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.25rem; width: 100%; }
 .bento-intro { grid-column: span 8; }
-.bento-intro h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.03em; }
+.bento-intro h3 { font-family: var(--font-wide); font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.2rem; color: var(--text); }
 .bento-intro p { font-size: 1.05rem; color: var(--muted); line-height: 1.65; max-width: 800px; }
 
 .bento-profiles {
   grid-column: span 4; background: var(--text); color: var(--bg);
   display: flex; flex-direction: column; justify-content: center; gap: 1rem;
 }
-.bento-profiles h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+.bento-profiles h3 { font-family: var(--font-wide); font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; color: var(--subtle); }
 .profile-link {
   display: flex; align-items: center; justify-content: space-between;
   padding: 1rem 1.25rem; background: rgba(255,255,255,0.05);
@@ -304,7 +298,17 @@ section.fluid-sec { padding: clamp(4rem, 8vw, 8rem) var(--pad); width: 100%; }
 .profile-link svg { width: 18px; height: 18px; opacity: 0.6; }
 
 .bento-skills { grid-column: span 12; }
-.bento-skills h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+.bento-skills h3 { font-family: var(--font-wide); font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); }
+@media (max-width: 1024px) {
+  .bento-skills h3 { display: none; }
+  .bento-skills .marquee-wrapper { margin-top: 0; }
+}
+@media (min-width: 1025px) {
+  .bento-skills { display: flex; align-items: center; gap: 1.25rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .bento-skills h3 { margin-bottom: 0; white-space: nowrap; }
+  .bento-skills h3::after { content: ":"; }
+  .bento-skills .marquee-wrapper { margin-top: 0; flex-grow: 1; }
+}
 
 /* ══════════════════════════════════════════════════
    TECH MARQUEE (from strips.html)
@@ -449,8 +453,6 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
   .nav-links { display: none; }
   .burger-btn { display: flex; }
   .hero-bottom { flex-direction: column; align-items: flex-start; gap: 3rem; }
-  .scroll-text { display: none; }
-  .bento-intro { grid-column: span 12; }
   .bento-profiles { grid-column: span 12; flex-direction: row; flex-wrap: wrap; }
   .profile-link { flex: 1; min-width: 200px; }
 }
@@ -538,7 +540,6 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
       <a href="contact.html" class="btn-primary">Let's Build Together &#x2197;</a>
       <a href="projects.html" class="btn-outline">View Projects &darr;</a>
     </div>
-    <div class="scroll-text" aria-hidden="true">SCROLL</div>
   </div>
 </section>
 
@@ -595,10 +596,11 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
 </section>
 
 <!-- Experience -->
+<!-- Experience -->
 <section id="experience" class="fluid-sec">
   <h2 class="sec-head rv">Experience.</h2>
   <div class="exp-list" id="expList">
-        <div class="exp-box rv" id="exp-1">
+    <div class="exp-box rv" id="exp-1">
       <div class="exp-top">
         <div>
           <h3 class="exp-role">System Administrator Intern</h3>
@@ -755,7 +757,7 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
     }).join('');
 
     gsap.set('.h-inner', { yPercent: 100 });
-    gsap.set('.hero-tag, .hero-desc, .hero-actions, .scroll-text', { opacity: 0 });
+    gsap.set('.hero-tag, .hero-desc, .hero-actions', { opacity: 0 });
     gsap.set('.nav-logo, .nav-links', { opacity: 0 });
 
     var heroTL = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 1.1 });
@@ -765,67 +767,45 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
       .to('.hero-tag', { opacity: 1, y: 0, duration: 0.8 }, 0.6)
       .to('.hero-desc', { opacity: 1, duration: 0.8 }, 0.9)
       .to('.hero-actions', { opacity: 1, duration: 0.8 }, 1.1)
-      .to('.scroll-text', { opacity: 1, duration: 0.6 }, 1.3);
   }
 
-  /* ─── Experience Card Stack (from slide-on-slide.html) ─── */
-  /* Only on desktop — mobile gets normal stacked layout */
+  /* ─── Experience Stack (Bottom-Up Pattern) ─── */
   if (window.innerWidth >= 768) {
-    var expSection = document.getElementById('experience');
+    var expSec = document.getElementById('experience');
     var expList = document.getElementById('expList');
-    var card1 = document.getElementById('exp-1');
-    var card2 = document.getElementById('exp-2');
+    var c1 = document.getElementById('exp-1');
+    var c2 = document.getElementById('exp-2');
 
-    if (expSection && card1 && card2) {
-      /* Measure card heights */
-      var card1H = card1.offsetHeight;
-      var card2H = card2.offsetHeight;
-      var maxH = Math.max(card1H, card2H);
-
-      /* Switch to stack mode */
+    if (expSec && c1 && c2) {
+      var maxH = Math.max(c1.offsetHeight, c2.offsetHeight);
+      
       expList.style.position = 'relative';
       expList.style.height = maxH + 'px';
-      expList.style.perspective = '1500px';
-      card1.style.position = 'absolute';
-      card1.style.top = '0';
-      card1.style.left = '0';
-      card1.style.width = '100%';
-      card1.style.zIndex = '1';
-      card2.style.position = 'absolute';
-      card2.style.top = '0';
-      card2.style.left = '0';
-      card2.style.width = '100%';
-      card2.style.zIndex = '2';
 
-      /* Remove hover from stacked cards */
-      card1.style.transition = 'none';
-      card2.style.transition = 'none';
+      c1.style.position = 'absolute'; c1.style.top = '0'; c1.style.left = '0'; c1.style.width = '100%'; c1.style.zIndex = '1';
+      c2.style.position = 'absolute'; c2.style.top = '0'; c2.style.left = '0'; c2.style.width = '100%'; c2.style.zIndex = '2';
 
-      /* Clear the .rv classes so ScrollTrigger doesn't interfere */
-      card1.classList.remove('rv');
-      card2.classList.remove('rv');
-      gsap.set(card1, { opacity: 1, y: 0, rotateX: 0 });
-      gsap.set(card2, { opacity: 1, y: 0, rotateX: 0 });
+      c1.style.transition = 'none'; c2.style.transition = 'none';
+      c1.classList.remove('rv'); c2.classList.remove('rv');
+      
+      gsap.set(c1, { opacity: 1, y: 0, scale: 1, filter: 'brightness(1) blur(0px)' });
+      // Start card 2 completely offscreen at the bottom so it slides over cleanly
+      gsap.set(c2, { opacity: 1, y: window.innerHeight * 0.8 });
 
-      var stackTL = gsap.timeline({
+      var tl = gsap.timeline({
         scrollTrigger: {
-          trigger: expSection,
-          start: 'top 20%',
-          end: '+=150%',
-          scrub: 1,
-          pin: true,
+          trigger: expSec, 
+          start: 'top 20%', 
+          end: '+=100%', 
+          scrub: 1, 
+          pin: true, 
           anticipatePin: 1
         }
       });
 
-      /* Card 1 recedes, Card 2 slides up (values from slide-on-slide.html) */
-      stackTL
-        .from(card2, {
-          y: '80vh', rotationX: 15, transformOrigin: 'bottom center', duration: 1
-        }, 0)
-        .to(card1, {
-          scale: 0.94, y: '-3vh', opacity: 0.5, filter: 'blur(4px)', duration: 1
-        }, 0);
+      tl
+        .to(c1, { y: -40, scale: 0.94, opacity: 0.7, filter: 'blur(2px) brightness(0.6)', duration: 1 }, 0)
+        .to(c2, { y: 0, duration: 1 }, 0);
     }
   }
 
