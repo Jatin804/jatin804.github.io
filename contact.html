@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ══ TOKENS ══ */
 :root {
   --bg: #f7f7f7;
   --text: #080808;
@@ -30,8 +31,10 @@
   --r-pill: 99px;
   --spring: cubic-bezier(0.25,1,0.5,1);
   --pad: clamp(1.5rem, 5vw, 6rem);
+  --nav-h: 5rem; /* approx fixed nav height */
 }
 
+/* ══ RESET ══ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -40,19 +43,20 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  display: flex; flex-direction: column; min-height: 100svh;
 }
 a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
+/* ══ NOISE ══ */
 .noise {
   position: fixed; inset: 0; z-index: 9999;
   pointer-events: none; opacity: 0.03;
+  transform: translateZ(0); will-change: transform;
   background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
 }
 
-/* ══ NAV — same on all pages ══ */
+/* ══ NAV ══ */
 #nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1010;
   display: flex; align-items: center; justify-content: space-between;
@@ -67,12 +71,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .nav-logo { font-family: var(--font-wide); font-weight: 800; font-size: 1.1rem; letter-spacing: 0.05em; color: var(--text); text-transform: uppercase; transition: color 0.4s; }
 .nav-links { display: flex; gap: 2rem; align-items: center; }
-.nav-links a { font-family: var(--font-wide); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; transition: color 0.4s; letter-spacing: 0.1em; color: var(--text); transition: color 0.2s; }
+.nav-links a { font-family: var(--font-wide); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); transition: color 0.2s; }
 .nav-links a:hover { color: var(--muted); }
-.nav-btn { background: #000000 !important; color: #ffffff !important; padding: 0.6rem 1.35rem; font-family: var(--font-wide); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; transition: color 0.4s; letter-spacing: 0.1em; display: inline-flex; align-items: center; gap: 0.4rem; border-radius: var(--r-pill); transition: none !important; transform: none !important; }
-.nav-btn:hover { background: #000000 !important; color: #ffffff !important; transform: none !important; transition: none !important; }
+.nav-btn { background: #000000 !important; color: #ffffff !important; padding: 0.6rem 1.35rem; font-family: var(--font-wide); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; display: inline-flex; align-items: center; gap: 0.4rem; border-radius: var(--r-pill); transition: none !important; transform: none !important; }
+.nav-btn:hover { background: #000000 !important; color: #ffffff !important; }
 
-/* Burger Button (from main_menu.html) */
+/* ══ BURGER ══ */
 .burger-btn {
   display: none; position: relative; width: 50px; height: 50px; background: transparent;
   border: none; cursor: pointer; z-index: 1010;
@@ -93,7 +97,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .burger-btn.open span:nth-child(3) { transform: translateY(0) rotate(-45deg); }
 .burger-btn.open:hover span { width: 30px; }
 
-/* Full-Screen Overlay Menu (from main_menu.html) */
+/* ══ FULLSCREEN OVERLAY MENU ══ */
 .menu-overlay {
   position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
   background: var(--text); color: var(--white); z-index: 1000;
@@ -112,8 +116,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin-bottom: 2rem; transform: translateY(40px); opacity: 0;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
 }
-.menu-links li span { display: block; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 0.5rem; opacity: 0.5; text-transform: uppercase; transition: color 0.4s; }
-.menu-links li a { color: var(--white); text-decoration: none; font-family: var(--font-wide); font-size: clamp(3rem, 8vw, 7rem); font-weight: 800; line-height: 0.9; letter-spacing: -2px; text-transform: uppercase; transition: color 0.4s; transition: opacity 0.3s; }
+.menu-links li span { display: block; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 0.5rem; opacity: 0.5; text-transform: uppercase; }
+.menu-links li a { color: var(--white); text-decoration: none; font-family: var(--font-wide); font-size: clamp(3rem, 8vw, 7rem); font-weight: 800; line-height: 0.9; letter-spacing: -2px; text-transform: uppercase; transition: opacity 0.3s; }
 .menu-links li a:hover { opacity: 0.6; }
 .menu-overlay.active .menu-links li { transform: translateY(0); opacity: 1; }
 .menu-overlay.active .menu-links li:nth-child(1) { transition-delay: 0.2s; }
@@ -140,69 +144,114 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .menu-status::before { content: ''; display: block; width: 8px; height: 8px; background: #30D158; border-radius: 50%; }
 
 /* ══════════════════════════════════════════════════
-   FOOTER
+   VIEWPORT-LOCKED LAYOUT — Desktop
+   The page is exactly one viewport tall. No page scroll.
+   The contact card fills the space between nav and footer strip.
    ══════════════════════════════════════════════════ */
-footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width: 100%; position: relative; z-index: 1; }
-.footer-inner { display: flex; flex-direction: column; align-items: center; gap: 2rem; width: 100%; }
-.foot-nav { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
-.foot-nav a { font-family: var(--font-wide); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; transition: color 0.4s; letter-spacing: 0.1em; color: var(--text); transition: color 0.2s; text-decoration: none; }
-.foot-nav a:hover { color: var(--muted); }
-.foot-social { display: flex; gap: 1.5rem; justify-content: center; }
-.foot-social a { color: var(--text); transition: transform 0.2s var(--spring), color 0.2s; display: inline-flex; }
-.foot-social a:hover { color: var(--muted); transform: scale(1.1); }
-.foot-social svg { width: 24px; height: 24px; fill: currentColor; }
-.foot-copy { font-size: 0.85rem; color: var(--muted); text-align: center; font-family: var(--font-mono); }
 
-/* Scroll reveal */
-.rv { opacity: 0; transform: translateY(30px); }
-
-/* CONTACT */
-.contact-wrapper {
-  flex: 1; display: flex; align-items: center; justify-content: center;
-  padding: calc(7rem + 3rem) var(--pad) 4rem; width: 100%;
+/* Desktop: lock html + body to viewport, prevent any scroll */
+@media (min-width: 769px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+  }
 }
+
+/* The full-height scene wrapper — fills space between nav and footer strip */
+.contact-scene {
+  /* On desktop: exactly fills between fixed nav and footer-strip */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* critical: allow flex child to shrink below content height */
+}
+
+/* Centring shell — vertically centres the card */
+.contact-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Top offset = fixed nav height so card clears the nav */
+  padding: calc(var(--nav-h) + 1rem) var(--pad) 0;
+  min-height: 0;
+  overflow: hidden; /* no page overflow on desktop */
+}
+
+/* The dark card */
 .contact-box {
-  background: var(--text); border-radius: var(--r-lg);
-  padding: clamp(3rem,6vw,5rem); width: 100%; box-shadow: var(--sh-lg);
-  position: relative; overflow: hidden;
+  background: var(--text);
+  border-radius: var(--r-lg);
+  width: 100%;
+  /* On desktop: card height is bounded to viewport — scrolls INTERNALLY if needed */
+  max-height: calc(100vh - var(--nav-h) - 2rem - 3.5rem); /* vh minus nav minus footer-strip minus breathing */
+  overflow-y: auto;
+  /* Custom scrollbar inside the card */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.15) transparent;
+  box-shadow: var(--sh-lg), 0 0 0 1px rgba(255,255,255,0.04);
+  position: relative;
   will-change: transform, opacity;
 }
+.contact-box::-webkit-scrollbar { width: 4px; }
+.contact-box::-webkit-scrollbar-track { background: transparent; }
+.contact-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
 .contact-box::before {
-  content: ''; position: absolute; inset: 0;
+  content: ''; position: absolute; inset: 0; border-radius: var(--r-lg);
   background: radial-gradient(circle at 0% 0%, rgba(255,255,255,0.06) 0%, transparent 60%);
-  pointer-events: none;
+  pointer-events: none; z-index: 0;
 }
-/* Inset glow from strips.html */
 .contact-box::after {
   content: ''; position: absolute; inset: 0; border-radius: var(--r-lg);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
-  pointer-events: none;
+  pointer-events: none; z-index: 0;
 }
+
+/* Inner padding wrapper (so ::before/::after don't sit on top of content) */
+.contact-box-inner {
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 5vw, 4.5rem);
+  position: relative; z-index: 1;
+}
+
 .contact-head {
-  font-family: var(--font-wide); font-size: clamp(3rem,7vw,6.5rem);
+  font-family: var(--font-wide);
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
   font-weight: 800; letter-spacing: -0.03em; line-height: 0.95;
-  color: var(--white); margin-bottom: clamp(3rem,5vw,4rem); text-transform: uppercase; transition: color 0.4s;
+  color: var(--white);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  text-transform: uppercase;
 }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(4rem,6vw,8rem); align-items: start; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 8rem);
+  align-items: start;
+}
 .contact-lhs p {
-  font-size: clamp(1rem,2vw,1.15rem); color: rgba(255,255,255,0.45);
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  color: rgba(255,255,255,0.45);
   line-height: 1.7; margin-bottom: 2rem;
 }
 .c-meta { display: flex; flex-direction: column; gap: 1rem; }
 .c-meta-item {
   display: flex; align-items: center; gap: 0.75rem;
-  font-size: 0.95rem; color: rgba(255,255,255,0.4);
+  font-size: 0.9rem; color: rgba(255,255,255,0.4);
 }
 .c-meta-item strong { color: rgba(255,255,255,0.8); font-weight: 600; }
 .c-meta-item a { color: rgba(255,255,255,0.8); text-decoration: underline; text-underline-offset: 3px; }
-.c-meta-item svg { stroke: rgba(255,255,255,0.6); }
+.c-meta-item svg { stroke: rgba(255,255,255,0.55); flex-shrink: 0; }
 
-.cf { display: flex; flex-direction: column; gap: 1rem; }
+.cf { display: flex; flex-direction: column; gap: 0.85rem; }
 .fi {
   width: 100%; background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.1); border-radius: var(--r-sm);
-  padding: 1.25rem; color: var(--white); font-family: var(--font-sans);
-  font-size: 0.95rem; outline: none; -webkit-appearance: none;
+  padding: 1rem 1.1rem; color: var(--white); font-family: var(--font-sans);
+  font-size: 0.9rem; outline: none; -webkit-appearance: none;
   transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 .fi::placeholder { color: rgba(255,255,255,0.3); }
@@ -211,31 +260,241 @@ footer { padding: 4rem var(--pad) 2rem; border-top: 1px solid var(--rule); width
   border-color: rgba(255,255,255,0.25);
   box-shadow: 0 0 0 4px rgba(255,255,255,0.05);
 }
-textarea.fi { min-height: 140px; resize: vertical; line-height: 1.6; }
+textarea.fi { min-height: 110px; resize: vertical; line-height: 1.6; }
 .fsub {
   background: var(--white); color: var(--text); font-family: var(--font-wide);
-  font-weight: 700; font-size: 0.9rem; padding: 1.25rem;
+  font-weight: 700; font-size: 0.85rem; padding: 1.05rem;
   border-radius: var(--r-sm); border: none; cursor: pointer;
-  letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.4s;
+  letter-spacing: 0.05em; text-transform: uppercase;
   transition: transform 0.25s var(--spring), box-shadow 0.25s;
 }
 .fsub:hover { transform: scale(1.02) translateY(-2px); box-shadow: 0 8px 30px rgba(255,255,255,0.12); }
 
-@media (max-width: 1024px) { .nav-links { display: none; } .burger-btn { display: flex; } .contact-grid { grid-template-columns: 1fr; } }
-@media (max-width: 768px) { #nav { padding-left: 1.5rem; padding-right: 1.5rem; } footer { flex-direction: column; align-items: flex-start; } .menu-overlay { padding: 1.5rem 1rem; } .menu-header { padding-right: 50px; } .menu-footer { flex-direction: column; gap: 1.5rem; text-align: center; } .menu-links li { margin-bottom: 1.5rem; } }
-@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; } .rv { opacity:1; transform:none; } .menu-overlay { transition:none; } .menu-links li { transform:none; opacity:1; transition:none; } }
-/* Custom Inverted Cursor */
-.custom-cursor { position: fixed; top: 0; left: 0; width: 20px; height: 20px; background: #fff; border-radius: 50%; pointer-events: none; z-index: 99999; mix-blend-mode: difference; transform: translate(-50%, -50%); transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, width, height; }
-.custom-cursor.hovered { width: 60px; height: 60px; }
-@media (max-width: 1024px) { .custom-cursor { display: none !important; } }
-@media (min-width: 1025px) { body, a, button, .nav-btn, .burger-btn, .cert-card, .proj-card, .menu-close-btn, .menu-social a { cursor: none !important; } }
+/* ══ FOOTER STRIP — desktop: slim bar at bottom of viewport ══ */
+.footer-strip {
+  flex-shrink: 0;
+  padding: 0 var(--pad);
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+}
+.footer-strip-nav { display: flex; gap: 1.75rem; }
+.footer-strip-nav a {
+  font-family: var(--font-wide); font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);
+  transition: color 0.2s;
+}
+.footer-strip-nav a:hover { color: var(--text); }
+.footer-strip-copy {
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--subtle);
+}
+
+/* Scroll reveal (mobile animations still work) */
+.rv { opacity: 0; transform: translateY(30px); }
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .burger-btn { display: flex; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+/* Mobile: revert to normal scrolling layout */
+@media (max-width: 768px) {
+  html, body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  body { display: flex; flex-direction: column; min-height: 100svh; }
+
+  #nav { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .menu-overlay { padding: 1.5rem 1rem; }
+  .menu-header { padding-right: 50px; }
+  .menu-footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .menu-links li { margin-bottom: 1.5rem; }
+
+  /* On mobile: contact-scene scrolls normally */
+  .contact-scene { flex: 1; }
+  .contact-center {
+    flex: 1;
+    padding: calc(5rem + 1.5rem) 1.25rem 1.5rem;
+    overflow: visible;
+    align-items: flex-start;
+  }
+  .contact-box {
+    max-height: none;        /* no cap — let it grow naturally */
+    overflow-y: visible;     /* page scroll handles it */
+    border-radius: var(--r-md);
+  }
+  .contact-head {
+    font-size: clamp(2.4rem, 10vw, 3.5rem);
+    margin-bottom: 1.75rem;
+  }
+
+  /* Mobile footer — full footer replaces the strip */
+  .footer-strip { display: none; }
+  .mobile-footer {
+    padding: 2.5rem 1.25rem 2rem;
+    border-top: 1px solid var(--rule);
+    display: flex; flex-direction: column;
+    align-items: center; gap: 1.5rem;
+  }
+  .mobile-footer-nav { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+  .mobile-footer-nav a {
+    font-family: var(--font-wide); font-size: 0.78rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); transition: color 0.2s;
+  }
+  .mobile-footer-nav a:hover { color: var(--muted); }
+  .mobile-footer-copy { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+}
+
+/* Show desktop strip on desktop, hide mobile footer */
+@media (min-width: 769px) {
+  .mobile-footer { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .rv { opacity: 1; transform: none; }
+  .menu-overlay { transition: none; }
+  .menu-links li { transform: none; opacity: 1; transition: none; }
+}
+
+/* ══════════════════════════════════════════════════
+   LIQUID GLASS CURSOR (Desktop PC/Laptop only)
+   ══════════════════════════════════════════════════ */
+.liquid-glass-cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 42px; height: 42px;
+  margin-left: -21px; margin-top: -21px;
+  pointer-events: none;
+  z-index: 99999;
+  display: none; /* Strictly disabled by default on mobile/tablet */
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-cursor.visible {
+  opacity: 1;
+}
+
+.glass-droplet {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  /* High-clarity frosted liquid glass refraction */
+  backdrop-filter: blur(2.5px) saturate(210%) contrast(104%);
+  -webkit-backdrop-filter: blur(2.5px) saturate(210%) contrast(104%);
+  /* Increased transparency so content underneath is clearly visible */
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.75),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.12),
+    0 10px 28px rgba(0, 0, 0, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+  transform-origin: center center;
+  will-change: transform;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+/* Signature Apple-style curved bending reflection inside the glass */
+.glass-reflection-bend {
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  pointer-events: none;
+  /* Multi-layered light curvature bending through the glass sphere (Apple Shortcuts center depth) */
+  background:
+    /* 1. Upper-left primary light entry */
+    radial-gradient(ellipse 70% 40% at 34% 20%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.2) 40%, transparent 75%),
+    /* 2. Signature bending caustic light-arc across inside curve */
+    radial-gradient(circle at 48% 46%, transparent 48%, rgba(255, 255, 255, 0.24) 53%, rgba(255, 255, 255, 0.08) 65%, transparent 72%),
+    /* 3. Opposite bounce back-reflection at lower-right rim */
+    radial-gradient(ellipse 55% 28% at 76% 78%, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+}
+
+/* Curved specular meniscus glint on top-left */
+.glass-reflection-bend::before {
+  content: '';
+  position: absolute;
+  top: 4px; left: 6px;
+  width: 13px; height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.1) 100%);
+  transform: rotate(-32deg);
+  pointer-events: none;
+}
+
+/* Liquid core focal point bead */
+.glass-focal-point {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 4px; height: 4px;
+  margin-left: -2px; margin-top: -2px;
+  border-radius: 50%;
+  background: var(--text);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+}
+
+/* Hover over interactive element: specular gleam while maintaining fixed size */
+.liquid-glass-cursor.hovered .glass-droplet {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.07) 50%, rgba(0, 0, 0, 0.03) 100%);
+  box-shadow:
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.12),
+    0 12px 32px rgba(0, 0, 0, 0.2),
+    0 0 14px rgba(255, 255, 255, 0.4);
+}
+
+.liquid-glass-cursor.hovered .glass-reflection-bend {
+  transform: scale(1.04) rotate(4deg);
+}
+
+.liquid-glass-cursor.hovered .glass-focal-point {
+  transform: scale(1.35);
+  opacity: 0.9;
+}
+
+/* Only enable on Desktop / Laptop PC (fine pointer, hover supported, width > 1024px) */
+@media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
+  .liquid-glass-cursor {
+    display: block !important;
+  }
+  body, a, button, .nav-btn, .burger-btn, .menu-close-btn, .menu-social a, .fi, .fsub {
+    cursor: none !important;
+  }
+}
+
+/* Strictly disabled on Mobile & Tablet */
+@media (max-width: 1024px), (hover: none), (pointer: coarse) {
+  .liquid-glass-cursor {
+    display: none !important;
+  }
+  body, a, button, .nav-btn, .burger-btn, .menu-close-btn, .menu-social a, .fi, .fsub {
+    cursor: auto !important;
+  }
+}
 </style>
 </head>
 <body>
 
 <div class="noise" aria-hidden="true"></div>
 
-<!-- Full-Screen Overlay Menu (from main_menu.html) -->
+<!-- Fullscreen Overlay Menu -->
 <nav class="menu-overlay" id="menuOverlay">
   <div class="menu-links-container">
     <ul class="menu-links">
@@ -274,163 +533,271 @@ textarea.fi { min-height: 140px; resize: vertical; line-height: 1.6; }
   <button class="burger-btn" id="burgerToggle" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
 </nav>
 
-<div class="contact-wrapper">
-  <div class="contact-box">
-    <h2 class="contact-head">Let's build<br>something.</h2>
-    <div class="contact-grid">
-      <div class="contact-lhs">
-        <p>Currently open to DevOps &amp; Cloud Engineering opportunities. Based in Bhopal, India — available remotely.</p>
-        <div class="c-meta">
-          <div class="c-meta-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span><strong>Bhopal, India</strong></span>
-          </div>
-          <div class="c-meta-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span><strong>+91 9111042483</strong></span>
-          </div>
-          <div class="c-meta-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span><a href="mailto:ljatinl.reddy@gmail.com"><strong>ljatinl.reddy@gmail.com</strong></a></span>
-          </div>
-        </div>
-      </div>
-      <form class="cf" action="mailto:ljatinl.reddy@gmail.com" method="post" enctype="text/plain">
-        <input  type="text"  name="name"    class="fi" placeholder="Full Name"     required autocomplete="name">
-        <input  type="email" name="email"   class="fi" placeholder="Email Address" required autocomplete="email">
-        <textarea            name="message" class="fi" placeholder="Tell me about your project, role, or idea&#8230;" required></textarea>
-        <button type="submit" class="fsub">Send Message &#8594;</button>
-      </form>
-    </div>
-  </div>
-</div>
+<!-- ═══════════════════════════════════════════════════════════
+     CONTACT SCENE — viewport-locked on desktop, scrolls on mobile
+     ═══════════════════════════════════════════════════════════ -->
+<div class="contact-scene">
 
-<footer>
-  <div class="footer-inner">
-    <nav class="foot-nav">
+  <div class="contact-center">
+    <div class="contact-box">
+      <div class="contact-box-inner">
+
+        <h2 class="contact-head">Let's build<br>something.</h2>
+
+        <div class="contact-grid">
+
+          <!-- Left: info -->
+          <div class="contact-lhs">
+            <p>Currently open to DevOps &amp; Cloud Engineering opportunities. Based in Bhopal, India — available remotely.</p>
+            <div class="c-meta">
+              <div class="c-meta-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span><strong>Bhopal, India</strong></span>
+              </div>
+              <div class="c-meta-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span><strong>+91 9111042483</strong></span>
+              </div>
+              <div class="c-meta-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span><a href="mailto:ljatinl.reddy@gmail.com"><strong>ljatinl.reddy@gmail.com</strong></a></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: form -->
+          <form class="cf" action="mailto:ljatinl.reddy@gmail.com" method="post" enctype="text/plain">
+            <input  type="text"  name="name"    class="fi" placeholder="Full Name"     required autocomplete="name">
+            <input  type="email" name="email"   class="fi" placeholder="Email Address" required autocomplete="email">
+            <textarea            name="message" class="fi" placeholder="Tell me about your project, role, or idea&#8230;" required></textarea>
+            <button type="submit" class="fsub">Send Message &#8594;</button>
+          </form>
+
+        </div>
+      </div><!-- /contact-box-inner -->
+    </div><!-- /contact-box -->
+  </div><!-- /contact-center -->
+
+  <!-- Desktop footer strip -->
+  <div class="footer-strip">
+    <nav class="footer-strip-nav">
       <a href="index.html">Home</a>
       <a href="index.html#experience">Experience</a>
       <a href="projects.html">Projects</a>
       <a href="contact.html">Contact</a>
       <a href="docs-v/Resume.pdf" target="_blank">Resume</a>
     </nav>
-    <div class="foot-social">
-      <a href="https://github.com/Jatin804" target="_blank" aria-label="GitHub">
-        <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-      </a>
-      <a href="https://linkedin.com/in/jatin-reddy-4a0223397" target="_blank" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24"><path d="M22.23 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.2 0 22.23 0zM7.12 20.45H3.56V9h3.56v11.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.13a2.06 2.06 0 1 1 0 4.13zM20.45 20.45h-3.56v-5.6c0-1.34-.03-3.06-1.87-3.06c-1.87 0-2.15 1.46-2.15 2.96v5.7h-3.56V9h3.42v1.56h.05c.48-.9 1.63-1.85 3.37-1.85c3.6 0 4.27 2.37 4.27 5.45v6.29z"/></svg>
-      </a>
-      <a href="mailto:ljatinl.reddy@gmail.com" aria-label="Email">
-        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      </a>
-    </div>
-    <p class="foot-copy">&copy; 2026 Jatin Reddy. Built with precision.</p>
+    <span class="footer-strip-copy">&copy; 2026 Jatin Reddy</span>
   </div>
+
+</div><!-- /contact-scene -->
+
+<!-- Mobile footer (shown only on mobile via CSS) -->
+<footer class="mobile-footer">
+  <nav class="mobile-footer-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+    <a href="docs-v/Resume.pdf" target="_blank">Resume</a>
+  </nav>
+  <p class="mobile-footer-copy">&copy; 2026 Jatin Reddy. Built with precision.</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-  /* ─── Burger Menu (from main_menu.html) ─── */
+(function() {
+  'use strict';
+
+  /* ─── Burger Menu ─── */
   var burgerToggle = document.getElementById('burgerToggle');
-  var menuOverlay = document.getElementById('menuOverlay');
-  
+  var menuOverlay  = document.getElementById('menuOverlay');
+
   function toggleMenu() {
     burgerToggle.classList.toggle('open');
     menuOverlay.classList.toggle('active');
     var mainNav = document.getElementById('nav');
-    if(mainNav) mainNav.classList.toggle('menu-open');
-    document.body.style.overflow = menuOverlay.classList.contains('active') ? 'hidden' : '';
+    if (mainNav) mainNav.classList.toggle('menu-open');
+    /* On desktop: body overflow is already hidden; on mobile toggle it */
+    if (window.innerWidth <= 768) {
+      document.body.style.overflow = menuOverlay.classList.contains('active') ? 'hidden' : '';
+    }
   }
-  
+
   if (burgerToggle) burgerToggle.addEventListener('click', toggleMenu);
-    /* Close menu when clicking a link */
-    menuOverlay.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        burgerToggle.classList.remove('open');
-        menuOverlay.classList.remove('active');
+  menuOverlay.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      burgerToggle.classList.remove('open');
+      menuOverlay.classList.remove('active');
       var mainNav = document.getElementById('nav');
-      if(mainNav) mainNav.classList.remove('menu-open');
-        document.body.style.overflow = '';
-      });
+      if (mainNav) mainNav.classList.remove('menu-open');
+      document.body.style.overflow = '';
     });
-window.addEventListener('scroll', () => {
-  const nav = document.getElementById('nav');
-  if (nav) nav.classList.toggle('solid', window.scrollY > 20);
-}, { passive:true });
-
-if (typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  gsap.registerPlugin(ScrollTrigger);
-  
-  // Contact box entrance — cinematic scale + rotateX (from slide-on-slide.html)
-  const box = document.querySelector('.contact-box');
-  if (box) {
-    gsap.fromTo(box,
-      { opacity: 0, scale: 0.96, rotateX: 3, transformOrigin: 'bottom center' },
-      { opacity: 1, scale: 1, rotateX: 0, duration: 1.2, ease: 'power3.out', delay: 0.2 }
-    );
-  }
-  
-  // Contact heading split reveal
-  const head = document.querySelector('.contact-head');
-  if (head) {
-    const lines = head.innerHTML.split(/<br\s*\/?>/i);
-    head.innerHTML = lines.map(l => `<div style="overflow:hidden;display:block;"><div class="h-inner" style="display:block;">${l.trim()}</div></div>`).join('');
-    gsap.set('.h-inner', { yPercent: 100 });
-    gsap.to('.h-inner', { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.12, delay: 0.5 });
-  }
-  
-  // Contact info items stagger from left
-  gsap.fromTo('.c-meta-item',
-    { opacity: 0, x: -20 },
-    { opacity: 1, x: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1, delay: 0.8 }
-  );
-  
-  // Form inputs stagger
-  gsap.fromTo('.cf > *',
-    { opacity: 0, y: 20 },
-    { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, delay: 1 }
-  );
-  
-  // Contact description
-  gsap.fromTo('.contact-lhs > p',
-    { opacity: 0, y: 15 },
-    { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: 0.6 }
-  );
-}
-</script>
-<div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
-<script>
-(function() {
-  const cursor = document.getElementById('customCursor');
-  if (!cursor) return;
-  if (window.matchMedia('(max-width: 1024px)').matches) return;
-
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let cursorX = mouseX;
-  let cursorY = mouseY;
-  const speed = 0.15;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
   });
 
+  /* ─── Nav solid class — only relevant on mobile (desktop has no scroll) ─── */
+  window.addEventListener('scroll', function() {
+    var nav = document.getElementById('nav');
+    if (nav) nav.classList.toggle('solid', window.scrollY > 20);
+  }, { passive: true });
+
+  /* ─── GSAP Animations ─── */
+  if (typeof gsap === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Contact box entrance */
+  var box = document.querySelector('.contact-box');
+  if (box) {
+    gsap.fromTo(box,
+      { opacity: 0, scale: 0.97, y: 24 },
+      { opacity: 1, scale: 1, y: 0, duration: 1.1, ease: 'power3.out', delay: 0.15 }
+    );
+  }
+
+  /* Heading split reveal */
+  var head = document.querySelector('.contact-head');
+  if (head) {
+    var lines = head.innerHTML.split(/<br\s*\/?>/i);
+    head.innerHTML = lines.map(function(l) {
+      return '<div style="overflow:hidden;display:block;"><div class="h-inner" style="display:block;">' + l.trim() + '</div></div>';
+    }).join('');
+    gsap.set('.h-inner', { yPercent: 100 });
+    gsap.to('.h-inner', { yPercent: 0, duration: 0.95, ease: 'power4.out', stagger: 0.12, delay: 0.4 });
+  }
+
+  /* Contact meta items */
+  gsap.fromTo('.c-meta-item',
+    { opacity: 0, x: -18 },
+    { opacity: 1, x: 0, duration: 0.75, ease: 'power3.out', stagger: 0.1, delay: 0.7 }
+  );
+
+  /* Description */
+  gsap.fromTo('.contact-lhs > p',
+    { opacity: 0, y: 12 },
+    { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out', delay: 0.55 }
+  );
+
+  /* Form inputs */
+  gsap.fromTo('.cf > *',
+    { opacity: 0, y: 18 },
+    { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', stagger: 0.08, delay: 0.85 }
+  );
+
+})();
+</script>
+
+<div class="liquid-glass-cursor" id="liquidGlassCursor" aria-hidden="true">
+  <div class="glass-droplet">
+    <div class="glass-reflection-bend"></div>
+    <div class="glass-focal-point"></div>
+  </div>
+</div>
+<script>
+(function() {
+  'use strict';
+  var cursor = document.getElementById('liquidGlassCursor');
+  if (!cursor) return;
+  var droplet = cursor.querySelector('.glass-droplet');
+  var bend = cursor.querySelector('.glass-reflection-bend');
+
+  function isDesktop() {
+    return window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1025px)').matches;
+  }
+
+  if (!isDesktop()) return;
+
+  var mouseX = -100, mouseY = -100;
+  var curX = -100, curY = -100;
+  var prevX = -100, prevY = -100;
+  var curAngle = 0;
+  var curStretch = 0;
+  var isVisible = false;
+  var lerpSpeed = 0.22;
+  var stretchDamping = 0.18;
+
+  function onMouseMove(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (!isVisible) {
+      isVisible = true;
+      cursor.classList.add('visible');
+      curX = mouseX; curY = mouseY;
+      prevX = mouseX; prevY = mouseY;
+    }
+  }
+
+  function onMouseLeave() {
+    isVisible = false;
+    cursor.classList.remove('visible');
+  }
+
+  function onMouseEnter() {
+    isVisible = true;
+    cursor.classList.add('visible');
+  }
+
+  window.addEventListener('mousemove', onMouseMove, { passive: true });
+  document.addEventListener('mouseleave', onMouseLeave);
+  document.addEventListener('mouseenter', onMouseEnter);
+
   function render() {
-    cursorX += (mouseX - cursorX) * speed;
-    cursorY += (mouseY - cursorY) * speed;
-    cursor.style.transform = `translate3d(calc(${cursorX}px - 50%), calc(${cursorY}px - 50%), 0)`;
+    if (isVisible) {
+      var dx = mouseX - curX;
+      var dy = mouseY - curY;
+      curX += dx * lerpSpeed;
+      curY += dy * lerpSpeed;
+
+      var vx = curX - prevX;
+      var vy = curY - prevY;
+      prevX = curX;
+      prevY = curY;
+
+      var speed = Math.sqrt(vx * vx + vy * vy);
+      var targetAngle = curAngle;
+      var targetStretch = 0;
+
+      if (speed > 0.5) {
+        targetAngle = Math.atan2(vy, vx) * 180 / Math.PI;
+        targetStretch = Math.min(speed * 0.016, 0.22);
+      }
+
+      var angleDiff = targetAngle - curAngle;
+      while (angleDiff < -180) angleDiff += 360;
+      while (angleDiff > 180) angleDiff -= 360;
+      curAngle += angleDiff * 0.2;
+
+      curStretch += (targetStretch - curStretch) * stretchDamping;
+
+      var scaleX = 1 + curStretch;
+      var scaleY = 1 - (curStretch * 0.55);
+
+      cursor.style.transform = 'translate3d(' + curX.toFixed(1) + 'px,' + curY.toFixed(1) + 'px,0)';
+      if (droplet) {
+        droplet.style.transform = 'rotate(' + curAngle.toFixed(1) + 'deg) scale(' + scaleX.toFixed(3) + ',' + scaleY.toFixed(3) + ')';
+      }
+      if (bend) {
+        /* Optical counter-refraction: light bends across interior as glass travels */
+        bend.style.transform = 'rotate(' + (-curAngle * 0.35).toFixed(1) + 'deg)';
+      }
+    }
     requestAnimationFrame(render);
   }
   requestAnimationFrame(render);
 
-  const interactables = document.querySelectorAll('a, button, .nav-btn, .burger-btn, .cert-card, .proj-card, .menu-close-btn, .exp-box, .box, .f-input, .f-area');
-  interactables.forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+  var targets = document.querySelectorAll('a, button, .nav-btn, .burger-btn, .menu-close-btn, .fi, .fsub, .c-meta-item a');
+  targets.forEach(function(el) {
+    el.addEventListener('mouseenter', function() { cursor.classList.add('hovered'); });
+    el.addEventListener('mouseleave', function() { cursor.classList.remove('hovered'); });
   });
+
+  window.addEventListener('resize', function() {
+    if (!isDesktop()) {
+      cursor.classList.remove('visible');
+      isVisible = false;
+    }
+  }, { passive: true });
 })();
 </script>
 </body>
