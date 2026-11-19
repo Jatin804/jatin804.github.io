@@ -187,108 +187,121 @@ footer { padding:4rem var(--pad) 2rem; border-top:1px solid var(--rule); width:1
 }
 @media (max-width:700px) { .proj-box { grid-template-columns:1fr; } .proj-arrow { display:none; } }
 /* ══════════════════════════════════════════════════
-   LIQUID GLASS CURSOR (Desktop PC/Laptop only)
+   CLEAR GLASS BALL LENS CURSOR (Desktop PC/Laptop only)
    ══════════════════════════════════════════════════ */
 .liquid-glass-cursor {
   position: fixed;
   top: 0; left: 0;
-  width: 42px; height: 42px;
-  margin-left: -21px; margin-top: -21px;
+  width: 44px; height: 44px;
+  margin-left: -22px; margin-top: -22px;
   pointer-events: none;
   z-index: 99999;
   display: none; /* Strictly disabled by default on mobile/tablet */
   will-change: transform;
   opacity: 0;
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .liquid-glass-cursor.visible {
   opacity: 1;
 }
 
+/* Clear Glass Sphere: crystal-clear optical transmission with live background refraction */
 .glass-droplet {
   width: 100%;
   height: 100%;
   border-radius: 50%;
   position: relative;
-  /* High-clarity frosted liquid glass refraction */
-  backdrop-filter: blur(2.5px) saturate(210%) contrast(104%);
-  -webkit-backdrop-filter: blur(2.5px) saturate(210%) contrast(104%);
-  /* Increased transparency so content underneath is clearly visible */
-  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.02) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.48);
+  /* Crystal-clear optical transmission with live background refraction */
+  backdrop-filter: brightness(105%) contrast(106%);
+  -webkit-backdrop-filter: brightness(105%) contrast(106%);
+  backdrop-filter: url(#liquid-glass-refraction) brightness(106%) contrast(108%);
+  -webkit-backdrop-filter: url(#liquid-glass-refraction) brightness(106%) contrast(108%);
+  /* 100% transparent body with ultra-subtle spherical depth */
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 50%, rgba(0, 0, 0, 0.04) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.75),
-    inset 0 -1.5px 2px rgba(0, 0, 0, 0.12),
-    0 10px 28px rgba(0, 0, 0, 0.14),
-    0 2px 8px rgba(0, 0, 0, 0.08);
+    /* Top-left specular rim reflection */
+    inset 1px 1.5px 2px rgba(255, 255, 255, 0.95),
+    /* Beveled outer glass thickness ring */
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    /* Spherical Fresnel edge darkening (3D convex curvature) */
+    inset -2px -2px 6px rgba(0, 0, 0, 0.28),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.12),
+    /* Bottom-right caustic back-reflection */
+    inset -1px -1.5px 2px rgba(255, 255, 255, 0.65),
+    /* Realistic ambient shadow beneath sphere */
+    0 4px 14px rgba(0, 0, 0, 0.15),
+    0 1px 3px rgba(0, 0, 0, 0.08);
   transform-origin: center center;
-  will-change: transform;
-  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
 }
 
-/* Signature Apple-style curved bending reflection inside the glass */
+/* Ball Lens Optical Reflections: Mirror-sharp catchlight + rear caustic focus */
 .glass-reflection-bend {
   position: absolute;
   inset: 1px;
   border-radius: 50%;
   pointer-events: none;
-  /* Multi-layered light curvature bending through the glass sphere (Apple Shortcuts center depth) */
+  /* Bottom-right caustic focal hotspot formed by light passing through the ball lens */
   background:
-    /* 1. Upper-left primary light entry */
-    radial-gradient(ellipse 70% 40% at 34% 20%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.2) 40%, transparent 75%),
-    /* 2. Signature bending caustic light-arc across inside curve */
-    radial-gradient(circle at 48% 46%, transparent 48%, rgba(255, 255, 255, 0.24) 53%, rgba(255, 255, 255, 0.08) 65%, transparent 72%),
-    /* 3. Opposite bounce back-reflection at lower-right rim */
-    radial-gradient(ellipse 55% 28% at 76% 78%, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
-  transform-origin: center center;
-  will-change: transform;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+    radial-gradient(ellipse 55% 25% at 72% 78%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.18) 45%, transparent 75%),
+    radial-gradient(circle at 74% 74%, transparent 56%, rgba(255, 255, 255, 0.3) 63%, transparent 70%);
 }
 
-/* Curved specular meniscus glint on top-left */
+/* Primary Specular Catchlight (Upper-Left curved surface reflection) */
 .glass-reflection-bend::before {
   content: '';
   position: absolute;
   top: 4px; left: 6px;
   width: 13px; height: 6px;
   border-radius: 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.1) 100%);
-  transform: rotate(-32deg);
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.75) 45%, rgba(255, 255, 255, 0.1) 85%, transparent 100%);
+  transform: rotate(-38deg);
   pointer-events: none;
 }
 
-/* Liquid core focal point bead */
+/* Pinpoint intense specular reflection (optical source hotspot) */
+.glass-reflection-bend::after {
+  content: '';
+  position: absolute;
+  top: 5px; left: 8px;
+  width: 2.5px; height: 2.5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 2px 0.5px rgba(255, 255, 255, 0.95);
+  pointer-events: none;
+}
+
+/* Optical lens center targeting pin (hairline 2px, ultra subtle so center stays clear) */
 .glass-focal-point {
   position: absolute;
   top: 50%; left: 50%;
-  width: 4px; height: 4px;
-  margin-left: -2px; margin-top: -2px;
+  width: 2px; height: 2px;
+  margin-left: -1px; margin-top: -1px;
   border-radius: 50%;
   background: var(--text);
-  opacity: 0.55;
+  opacity: 0.25;
   pointer-events: none;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+  transition: opacity 0.2s, transform 0.2s;
 }
 
-/* Hover over interactive element: specular gleam while maintaining fixed size */
+/* Hover over interactive element: lens catches crisp brilliance and optical zoom expansion */
 .liquid-glass-cursor.hovered .glass-droplet {
-  border-color: rgba(255, 255, 255, 0.85);
-  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.07) 50%, rgba(0, 0, 0, 0.03) 100%);
+  transform: scale(1.08);
+  border-color: rgba(255, 255, 255, 0.95);
   box-shadow:
-    inset 0 1.5px 3px rgba(255, 255, 255, 0.95),
-    inset 0 -1.5px 2px rgba(0, 0, 0, 0.12),
-    0 12px 32px rgba(0, 0, 0, 0.2),
-    0 0 14px rgba(255, 255, 255, 0.4);
-}
-
-.liquid-glass-cursor.hovered .glass-reflection-bend {
-  transform: scale(1.04) rotate(4deg);
+    inset 1px 1.5px 2px rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.32),
+    inset -1px -1.5px 3px rgba(255, 255, 255, 0.85),
+    0 8px 22px rgba(0, 0, 0, 0.2),
+    0 0 8px rgba(255, 255, 255, 0.35);
 }
 
 .liquid-glass-cursor.hovered .glass-focal-point {
-  transform: scale(1.35);
-  opacity: 0.9;
+  opacity: 0.6;
+  transform: scale(1.3);
 }
 
 /* Only enable on Desktop / Laptop PC (fine pointer, hover supported, width > 1024px) */
@@ -296,7 +309,7 @@ footer { padding:4rem var(--pad) 2rem; border-top:1px solid var(--rule); width:1
   .liquid-glass-cursor {
     display: block !important;
   }
-  body, a, button, .nav-btn, .burger-btn, .proj-box, .menu-close-btn, .menu-social a {
+  body, a, button, .nav-btn, .burger-btn, .proj-box, .menu-close-btn, .menu-social a, .chip-d {
     cursor: none !important;
   }
 }
@@ -306,7 +319,7 @@ footer { padding:4rem var(--pad) 2rem; border-top:1px solid var(--rule); width:1
   .liquid-glass-cursor {
     display: none !important;
   }
-  body, a, button, .nav-btn, .burger-btn, .proj-box, .menu-close-btn, .menu-social a {
+  body, a, button, .nav-btn, .burger-btn, .proj-box, .menu-close-btn, .menu-social a, .chip-d {
     cursor: auto !important;
   }
 }
@@ -491,6 +504,16 @@ footer { padding:4rem var(--pad) 2rem; border-top:1px solid var(--rule); width:1
 
 })();
 </script>
+<!-- SVG Refraction Filter for Live Background Optical Displacement -->
+<svg style="position: fixed; top: 0; left: 0; width: 0; height: 0; pointer-events: none; opacity: 0; z-index: -1;" aria-hidden="true">
+  <defs>
+    <filter id="liquid-glass-refraction" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="1" result="noise" />
+      <feGaussianBlur in="noise" stdDeviation="2" result="smoothNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="22" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
 <div class="liquid-glass-cursor" id="liquidGlassCursor" aria-hidden="true">
   <div class="glass-droplet">
     <div class="glass-reflection-bend"></div>
@@ -502,8 +525,6 @@ footer { padding:4rem var(--pad) 2rem; border-top:1px solid var(--rule); width:1
   'use strict';
   var cursor = document.getElementById('liquidGlassCursor');
   if (!cursor) return;
-  var droplet = cursor.querySelector('.glass-droplet');
-  var bend = cursor.querySelector('.glass-reflection-bend');
 
   function isDesktop() {
     return window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1025px)').matches;
@@ -513,12 +534,8 @@ footer { padding:4rem var(--pad) 2rem; border-top:1px solid var(--rule); width:1
 
   var mouseX = -100, mouseY = -100;
   var curX = -100, curY = -100;
-  var prevX = -100, prevY = -100;
-  var curAngle = 0;
-  var curStretch = 0;
   var isVisible = false;
-  var lerpSpeed = 0.22;
-  var stretchDamping = 0.18;
+  var lerpSpeed = 0.28;
 
   function onMouseMove(e) {
     mouseX = e.clientX;
@@ -526,8 +543,8 @@ footer { padding:4rem var(--pad) 2rem; border-top:1px solid var(--rule); width:1
     if (!isVisible) {
       isVisible = true;
       cursor.classList.add('visible');
-      curX = mouseX; curY = mouseY;
-      prevX = mouseX; prevY = mouseY;
+      curX = mouseX;
+      curY = mouseY;
     }
   }
 
@@ -549,47 +566,17 @@ footer { padding:4rem var(--pad) 2rem; border-top:1px solid var(--rule); width:1
     if (isVisible) {
       var dx = mouseX - curX;
       var dy = mouseY - curY;
-      curX += dx * lerpSpeed;
-      curY += dy * lerpSpeed;
-
-      var vx = curX - prevX;
-      var vy = curY - prevY;
-      prevX = curX;
-      prevY = curY;
-
-      var speed = Math.sqrt(vx * vx + vy * vy);
-      var targetAngle = curAngle;
-      var targetStretch = 0;
-
-      if (speed > 0.5) {
-        targetAngle = Math.atan2(vy, vx) * 180 / Math.PI;
-        targetStretch = Math.min(speed * 0.016, 0.22);
-      }
-
-      var angleDiff = targetAngle - curAngle;
-      while (angleDiff < -180) angleDiff += 360;
-      while (angleDiff > 180) angleDiff -= 360;
-      curAngle += angleDiff * 0.2;
-
-      curStretch += (targetStretch - curStretch) * stretchDamping;
-
-      var scaleX = 1 + curStretch;
-      var scaleY = 1 - (curStretch * 0.55);
-
-      cursor.style.transform = 'translate3d(' + curX.toFixed(1) + 'px,' + curY.toFixed(1) + 'px,0)';
-      if (droplet) {
-        droplet.style.transform = 'rotate(' + curAngle.toFixed(1) + 'deg) scale(' + scaleX.toFixed(3) + ',' + scaleY.toFixed(3) + ')';
-      }
-      if (bend) {
-        /* Optical counter-refraction: light bends across interior as glass travels */
-        bend.style.transform = 'rotate(' + (-curAngle * 0.35).toFixed(1) + 'deg)';
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+        curX += dx * lerpSpeed;
+        curY += dy * lerpSpeed;
+        cursor.style.transform = 'translate3d(' + curX.toFixed(1) + 'px,' + curY.toFixed(1) + 'px,0)';
       }
     }
     requestAnimationFrame(render);
   }
   requestAnimationFrame(render);
 
-  var targets = document.querySelectorAll('a, button, .nav-btn, .burger-btn, .menu-close-btn, .proj-box, .menu-social a');
+  var targets = document.querySelectorAll('a, button, .nav-logo, .nav-btn, .burger-btn, .menu-close-btn, .proj-box, .menu-social a, .chip-d');
   targets.forEach(function(el) {
     el.addEventListener('mouseenter', function() { cursor.classList.add('hovered'); });
     el.addEventListener('mouseleave', function() { cursor.classList.remove('hovered'); });
