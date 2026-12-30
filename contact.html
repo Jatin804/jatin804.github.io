@@ -645,6 +645,35 @@ textarea.fi { min-height: clamp(78px, 12.5vh, 115px); resize: vertical; line-hei
     cursor: auto !important;
   }
 }
+/* ══ RESPONSIVE FIX ══ */
+.sec-head, .hero-title, .page-header h1, .contact-head,
+.proj-title, .menu-links li a { overflow-wrap: break-word; }
+.proj-box > * { min-width: 0; }
+
+/* Phones and tablets */
+@media (max-width: 1024px) {
+  .sec-head { font-size: clamp(1.25rem, 6.4vw, 4rem); }
+  .hero-title { font-size: clamp(2rem, 10vw, 7rem); transform: none; }
+  .menu-links li a { font-size: clamp(1.5rem, 7.4vw, 4.5rem); }
+}
+
+/* Phones and small tablets */
+@media (max-width: 768px) {
+  .hero-title { font-size: clamp(2rem, 11vw, 6rem); }
+  .page-header h1 { font-size: clamp(1.6rem, 8.6vw, 5rem); }
+  .proj-box { padding: 2rem 1.25rem; }
+  .proj-title { font-size: clamp(1rem, 5vw, 1.8rem); }
+  .contact-head { font-size: clamp(1.3rem, 6.5vw, 3.2rem); }
+}
+
+/* Short screens, such as phones held sideways */
+@media (max-height: 600px) {
+  html, body { height: auto; overflow-y: auto; }
+  .contact-center { overflow: visible; }
+  .contact-box { max-height: none; overflow: visible; }
+  .menu-overlay { overflow-y: auto; }
+  .menu-links-container { flex-shrink: 0; }
+}
 </style>
 
 </head>
